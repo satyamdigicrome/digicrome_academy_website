@@ -39,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
                         ->get(['id', 'name', 'slug']),
                     'header_courses' => Course::whereIn('id', $courseIds)
                         ->orderByRaw('FIELD(id, ' . implode(',', $courseIds) . ')')
-                        ->get(['id', 'name', 'slug', 'image', 'course_duration'])
+                        ->get(['id', 'name', 'aria_label', 'slug', 'image', 'course_duration'])
                         ->keyBy('id'),
                 ];
             }

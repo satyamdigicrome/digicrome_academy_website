@@ -52,6 +52,7 @@ class AdminCourseController extends Controller
             'collection_id' => 'required|exists:collections,id',
             'name' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:courses',
+            'aria_label' => 'nullable|string|max:255',
             'sku' => 'required|string|max:255',
             'tag_line' => 'nullable|string|max:255',
             'corporate' => 'required|boolean',
@@ -83,6 +84,7 @@ class AdminCourseController extends Controller
         $course->collection_id = $request->collection_id;
         $course->name = $request->name;
         $course->slug = $request->slug;
+        $course->aria_label = $request->aria_label;
         $course->sku = $request->sku;
         $course->tag_line = $request->tag_line;
         $course->corporate = $request->corporate;
@@ -125,6 +127,7 @@ class AdminCourseController extends Controller
             'name' => 'required|string|max:255',
             'slug' => 'required|string|max:255',
             'sku' => 'required|string|max:255',
+            'aria_label' => 'nullable|string|max:255',
             'tag_line' => 'nullable|string|max:255',
             'corporate' => 'required|boolean',
             'description' => 'required|string',
@@ -147,10 +150,9 @@ class AdminCourseController extends Controller
             'banner_image' => 'nullable|image|mimes:webp|max:2048',
             'browser' => 'nullable|mimes:pdf|max:5120', 
         ] + self::CAREER_RULES);
-
         $course = Course::findOrFail($id);
         $course->slug = $request->input('slug');
-
+        $course->aria_label = $request->input('aria_label');
         $course->update($request->except('image', 'banner_image', 'career_roles', 'eligibility'));
         $this->applyCareerData($course, $request);
 

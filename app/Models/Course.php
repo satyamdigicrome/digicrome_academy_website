@@ -64,6 +64,7 @@ class Course extends Model
     }
     protected $fillable = [
         'name',
+        'aria_label',
         'sku',
         'tag_line',
         'corporate',

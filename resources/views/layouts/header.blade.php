@@ -81,7 +81,6 @@
                             Programs
                             <i class="bi bi-chevron-down text-light"></i>
                         </a>
-
                     <ul class="sub_menu mega-menu">
                         <li>
                             @php
@@ -91,9 +90,9 @@
                                 @endphp
                             <div class="mega-columns">
                                 <div class="mega-col">
-                                    <a href="{{ route('course.category', 'data-science-course') }}" class="mega-col-title">Data Science &amp; AI</a>
+                                    <a href="{{ route('course.category', 'data-science-course') }}" class="mega-col-title">Data Science and AI</a>
                                     @foreach ($header_ds_courses as $course)
-                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link">
+                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link" aria-label="{{ $course->aria_label }}">
                                             <div class="mega-link-name">{{ $course->name }}</div>
                                             <div class="mega-link-sub">{{ $course->course_duration ?? 'For working professionals' }}</div>
                                         </a>
@@ -102,7 +101,7 @@
                                 <div class="mega-col">
                                     <a href="{{ route('course_details', 'ai-security-online-training') }}" class="mega-col-title">Cyber Security</a>
                                     @foreach ($header_cyber_courses as $course)
-                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link">
+                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link" aria-label="{{ $course->aria_label }}">
                                             <div class="mega-link-name">{{ $course->name }}</div>
                                             <div class="mega-link-sub">{{ $course->course_duration ?? 'For working professionals' }}</div>
                                         </a>

@@ -33,6 +33,12 @@
             </div>
             <div class="col-md-4">
                 <div class="form-group">
+                    <label for="aria-label">Aria Label</label>
+                    <input type="text" class="form-control" id="aria-label" name="aria_label">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
                     <label for="sku">Ratting</label>
                     <input type="text" class="form-control" id="sku" name="sku" required>
                 </div>
