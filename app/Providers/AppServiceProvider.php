@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('*', function ($view) use (&$shared) {
             if ($shared === null) {
-                $courseIds = [1, 55, 85, 86, 3];
+                $courseIds = [1, 55, 85, 86, 3, 100];
                 $shared = [
                     'header_collections' => Collection::where('status', 1)
                         ->orderBy('position')

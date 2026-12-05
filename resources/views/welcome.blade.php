@@ -314,7 +314,7 @@
         </div>
     </section> --}}
     {{-- Festive banner (click opens the enquiry form). Renders nothing outside the dates in config/festive.php --}}
-    @include('components.festive-banner')
+    {{-- @include('components.festive-banner') --}}
     <section class="hero_area style-one d-flex align-items-center">
         {{-- Festive light canopy: renders nothing outside the dates in config/festive.php --}}
         {{-- @include('components.festive-lights') --}}
@@ -1396,15 +1396,7 @@
     </div> --}}
     @include('components.success-story-partial', ['studentStories' => $studentStories])
     @include('components.trusted-learners')
-    <section class="py-5">
-        <div class="container text-center">
-            <h2 class="text-center mb-4" style="font-size: 2rem;">
-                Our <span style="color: #f29c12;">Data Science with AI </span> Certification Course Journey
-            </h2>
-            <img loading="lazy"src="{{ asset('assets/images/home-one/phase.webp') }}" alt="Vision Image"
-                title="Vision Image" class="img-fluid rounded shadow-lg" />
-        </div>
-    </section>
+    {{-- @include('components.program-channels') --}}
     @include('components.audience-cta')
     <div class="why-choose-area style-one" style="background: rgb(240 251 255)">
         <div class="container">

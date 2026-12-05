@@ -512,6 +512,18 @@
             </div>
         </div>
     </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 mb-4 footer-course-links">
+                <h5 style="color: #ccc">AI Cyber Security Training Course</h5>
+                <p>
+                    <a href="{{ url('/') }}/courses/ai-cybersecurity-training-in-noida" style="color: #fff">AI Cyber Security Training Course in Noida</a> |
+                    <a href="{{ url('/') }}/courses/ai-cybersecurity-training-course-in-delhi" style="color: #fff">AI Cyber Security Training Course in Delhi</a>
+                </p>
+                <hr>
+            </div>
+        </div>
+    </div>
 
     <div class="footer-bottom-area">
         <div class="container">
