@@ -796,7 +796,7 @@
                 <img src="{{ asset('assets/images/ds-withai-course/banner-icon-1.png') }}"
                     alt="Career Transformed" loading="lazy">
                 <p class="icon-plus">20000<sup>+</sup></p>
-                <span>Career Transformed</span>
+                <span>Career Transitions</span>
             </div>
 
             <div class="course-feature-item">
