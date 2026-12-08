@@ -840,7 +840,7 @@
 
 .course-features-card {
     display: grid;
-    grid-template-columns: 1.2fr repeat(5, 1fr);
+    grid-template-columns: 1.2fr repeat(4, 1fr);
     align-items: center;
     gap: 10px;
 
