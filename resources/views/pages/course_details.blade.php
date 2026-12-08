@@ -142,7 +142,7 @@
                             title="CIBOP" />
                     </div>
                 </div>
-                <d iv class="feature-strip position-relative mt-5">
+                <div class="feature-strip position-relative mt-5">
                     <div class="container">
                         <div
                             class="white-strip shadow-lg rounded-4 p-4 d-flex flex-wrap justify-content-between align-items-center gap-4">
@@ -151,7 +151,7 @@
                                     <img width="75" height="75" loading="lazy" src="{{ asset('assets/images/ds-withai-course/banner-icon-1.png') }}"
                                         class="lazyload" alt="data science program institute"
                                         title="data science program institute">
-                                    <p class="icon-plus">5000</p>
+                                    <p class="icon-plus">20000</p>
                                     <span>Career Transformed</span>
                                 </div>
                             </div>
@@ -187,7 +187,6 @@
                     </div>
             </div>
 
-        </div>
         </div>
     @elseif($course->course_free == 3)
         {{-- ===== DARK CYBER HERO — AI Security & similar courses ===== --}}
@@ -783,6 +782,200 @@
         </div> --}}
             </div>
         </div>
+        
+
+<section class="course-features-section">
+    <div class="container">
+        <div class="course-features-card">
+
+            <div class="course-feature-heading">
+                <h2>COURSE FEATURES</h2>
+            </div>
+
+            <div class="course-feature-item">
+                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-1.png') }}"
+                    alt="Career Transformed" loading="lazy">
+                <p class="icon-plus">20000<sup>+</sup></p>
+                <span>Career Transformed</span>
+            </div>
+
+            <div class="course-feature-item">
+                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-2.png') }}"
+                    alt="Live Internship" loading="lazy">
+                <p>12 Months</p>
+                <span>Live Internship</span>
+            </div>
+
+            <div class="course-feature-item">
+                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-3.png') }}"
+                    alt="Live Online Classes" loading="lazy">
+                <p>11 Months</p>
+                <span>Live Online Classes</span>
+            </div>
+
+            <div class="course-feature-item">
+                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-4.png') }}"
+                    alt="Next Batch" loading="lazy">
+                <p class="course-batch-date">
+                    {{ $course->batchLabel() }}
+                </p>
+                <span>Next Batch Starts</span>
+            </div>
+
+            <div class="course-feature-item">
+                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-5.png') }}"
+                    alt="Hiring Partners" loading="lazy">
+                <p>450+</p>
+                <span>Hiring Partners</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <style>
+        
+/* ======================================
+   COMPACT COURSE FEATURES CARD
+====================================== */
+
+.course-features-section {
+    position: relative;
+    z-index: 5;
+    margin-top: -25px;
+    padding-bottom: 25px;
+}
+
+.course-features-card {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(5, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    padding: 18px 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+/* Heading */
+
+.course-feature-heading {
+    text-align: center;
+}
+
+.course-feature-heading h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Feature Items */
+
+.course-feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.course-feature-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.course-feature-item p {
+    font-size: 17px;
+    font-weight: 600;
+    color: #222;
+    margin: 0 0 3px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.course-feature-item span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #555;
+    line-height: 1.4;
+}
+
+.course-feature-item .icon-plus sup {
+    color: #a020c0;
+    font-size: 12px;
+}
+
+.course-feature-item .course-batch-date {
+    color: #e5aa00;
+}
+
+/* ======================================
+   TABLET
+====================================== */
+
+@media (max-width: 991px) {
+    .course-features-section {
+        margin-top: -15px;
+    }
+
+    .course-features-card {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px 12px;
+        padding: 22px 15px;
+    }
+
+    .course-feature-heading {
+        grid-column: span 3;
+    }
+}
+
+/* ======================================
+   MOBILE
+====================================== */
+
+@media (max-width: 576px) {
+    .course-features-section {
+        margin-top: 0;
+        padding-bottom: 20px;
+    }
+
+    .course-features-card {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 10px;
+        padding: 20px 12px;
+    }
+
+    .course-feature-heading {
+        grid-column: span 2;
+    }
+
+    .course-feature-heading h2 {
+        font-size: 17px;
+    }
+
+    .course-feature-item img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .course-feature-item p {
+        font-size: 15px;
+    }
+
+    .course-feature-item span {
+        font-size: 11px;
+    }
+}
+
+    </style>
     @endif
     {{-- Sits just below the hero so every course_free variant gets it in the
         same place, without touching four different hero layouts. --}}

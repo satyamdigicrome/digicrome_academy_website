@@ -329,6 +329,7 @@ Route::get('/thank-you', [HomeController::class, 'thanks'])->name('thank.you');
 Route::get('/DS_and_AI', [LandingControler::class, 'landing'])->name('landing');
 Route::get('/refer-and-earn', [ReferController::class, 'index'])->name('refer_and_earn');
 Route::get('/who-we-are', [WhoweareController::class, 'index'])->name('who_we_are');
+Route::get('/iit-data-science-ai-course', [HomeController::class, 'iitCourse'])->name('iit_course');
 Route::get('/success-stories', [SucessStoriesController::class, 'index'])->name('success_stories');
 Route::get('/media-presence', [MediaPresenceController::class, 'index'])->name('media_presence');
 // Route::get('/upcoming-courses/{slug}', [CourseController::class, 'course_details'])->name('course_details');

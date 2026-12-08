@@ -125,7 +125,7 @@
                  <div class="date-border">
                      <img width="75" height="75" loading="lazy" src="{{ asset('assets/images/ds-withai-course/banner-icon-1.png') }}"
                          class="lazyload" alt="data science program institute">
-                     <p class="icon-plus">5000</p>
+                     <p class="icon-plus">20000</p>
                      <span>Career Transformed</span>
                  </div>
                  <div class="date-border">
