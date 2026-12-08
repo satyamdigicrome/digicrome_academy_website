@@ -800,16 +800,9 @@
             </div>
 
             <div class="course-feature-item">
-                <img src="{{ asset('assets/images/ds-withai-course/banner-icon-2.png') }}"
-                    alt="Live Internship" loading="lazy">
-                <p>12 Months</p>
-                <span>Live Internship</span>
-            </div>
-
-            <div class="course-feature-item">
                 <img src="{{ asset('assets/images/ds-withai-course/banner-icon-3.png') }}"
                     alt="Live Online Classes" loading="lazy">
-                <p>11 Months</p>
+                <p>{{ $course->course_duration }}</p>
                 <span>Live Online Classes</span>
             </div>
 
