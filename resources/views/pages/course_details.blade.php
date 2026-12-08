@@ -803,7 +803,6 @@
                 <img src="{{ asset('assets/images/ds-withai-course/banner-icon-3.png') }}"
                     alt="Live Online Classes" loading="lazy">
                 <p>{{ $course->course_duration }}</p>
-                <span>Live Online Classes</span>
             </div>
 
             <div class="course-feature-item">
