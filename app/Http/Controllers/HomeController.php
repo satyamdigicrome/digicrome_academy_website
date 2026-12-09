@@ -59,17 +59,16 @@ class HomeController extends Controller
         return view('home2', $this->homeData($request));
     }
 
-    /**
-     * IIT collaboration course landing page. Course copy lives in the view;
-     * only the hiring-partner logos come from the CMS.
-     */
+    /** IIT collaboration course landing page. */
     public function iitCourse()
     {
+        $course = Course::with('modules')->where('slug', 'pgp-in-data-science-and-ai')->first();
+
         $companyLogos = Cache::remember('company_logos', 60, function () {
             return Logo::where('type', 'companies')->get(['id', 'image']);
         });
 
-        return view('pages.iit_course', compact('companyLogos'));
+        return view('pages.iit_course', compact('course', 'companyLogos'));
     }
 
     private function homeData(Request $request): array
