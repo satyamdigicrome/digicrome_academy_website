@@ -13,6 +13,52 @@
     {{-- Homepage layout styles — render-blocking on purpose, loading these
          asynchronously flashes an unstyled page before they apply. --}}
     <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}">
+    <style>
+        /* Compact home hero and the two card rows beneath it. */
+        .hero_area.style-one.home-hero-compact { height: auto !important; min-height: 0; padding: 0; margin-top: 0; overflow: visible; }
+        .home-hero-compact .hero_content { max-width: 100%; }
+        .home-hero-compact .hero_content h5 { margin-bottom: 10px; }
+        section.hero_area.style-one.home-hero-compact .hero_content h1 { font-size: clamp(32px, 3.1vw, 45px); line-height: 1.08; font-weight: 600; margin-bottom: 14px; }
+        section.hero_area.style-one.home-hero-compact .hero_content > p { font-size: 16px; line-height: 1.55; padding: 6px 0 16px; margin: 0; }
+        .home-hero-compact > .container > .row > .col-lg-6:first-child { flex: 0 0 46%; max-width: 46%; }
+        .home-hero-compact > .container > .row > .col-lg-6:last-child { flex: 0 0 54%; max-width: 54%; }
+        section.hero_area.style-one.home-hero-compact .hero-thumb-wrapper { width: 100%; max-width: 660px; margin-inline: auto; padding-top: 0; }
+        section.hero_area.style-one.home-hero-compact .hero-thumb { width: 100%; max-width: 660px; left: 0; }
+        section.hero_area.style-one.home-hero-compact .hero-thumb img { max-height: 470px; object-fit: contain; }
+        .home-hero-compact .hero-autor-box { transform: scale(.86); transform-origin: bottom right; }
+        .home-proof-grid { position: relative; z-index: 2; margin: 4px 0 28px; }
+        .home-proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border: 1px solid #f0e8dc; border-radius: 22px; box-shadow: 0 16px 38px rgba(26,20,71,.12); overflow: hidden; }
+        .home-proof-card { display: flex; align-items: center; gap: 13px; min-height: 112px; padding: 20px 24px; }
+        .home-proof-card + .home-proof-card { border-left: 1px solid #f0e8dc; }
+        .home-proof-icon { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #f29c12; background: #fff8ed; font-size: 19px; }
+        .home-proof-value { margin: 0; color: #17172a; font-size: 25px; line-height: 1.05; font-weight: 750; }
+        .home-proof-label { margin: 5px 0 0; color: #303044; font-size: 14px; line-height: 1.25; font-weight: 600; }
+        .home-proof-note { margin: 3px 0 0; color: #747488; font-size: 12px; line-height: 1.3; }
+        @media (min-width: 992px) {
+            .home-hero-compact > .container > .row { min-height: 0; }
+            .home-hero-compact .hero-rating-box { display: none !important; }
+        }
+        @media (max-width: 991.98px) {
+            .hero_area.style-one.home-hero-compact { height: auto !important; padding: 0; }
+            .home-hero-compact > .container > .row > .col-lg-6:first-child,
+            .home-hero-compact > .container > .row > .col-lg-6:last-child { flex: 0 0 100%; max-width: 100%; }
+            section.hero_area.style-one.home-hero-compact .hero-thumb-wrapper { max-width: 560px; }
+            section.hero_area.style-one.home-hero-compact .hero-thumb { max-width: 560px; }
+            section.hero_area.style-one.home-hero-compact .hero-thumb img { max-height: 400px; }
+            .home-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .home-proof-card:nth-child(3) { border-left: 0; border-top: 1px solid #f0e8dc; }
+            .home-proof-card:nth-child(4) { border-top: 1px solid #f0e8dc; }
+        }
+        @media (max-width: 575.98px) {
+            section.hero_area.style-one.home-hero-compact .hero_content h1 { font-size: 32px; }
+            section.hero_area.style-one.home-hero-compact .hero_content > p { font-size: 14px; }
+            .home-proof-card { min-height: 90px; padding: 13px 11px; gap: 9px; }
+            .home-proof-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 15px; }
+            .home-proof-value { font-size: 21px; }
+            .home-proof-label { font-size: 12px; }
+            .home-proof-note { font-size: 10px; }
+        }
+    </style>
 
     {{-- Offer banner. Above the fold, so these rules belong in the head. --}}
     <style>
@@ -315,7 +361,7 @@
     </section> --}}
     {{-- Festive banner (click opens the enquiry form). Renders nothing outside the dates in config/festive.php --}}
     {{-- @include('components.festive-banner') --}}
-    <section class="hero_area style-one d-flex align-items-center">
+    <section class="hero_area style-one d-flex align-items-center home-hero-compact">
         {{-- Festive light canopy: renders nothing outside the dates in config/festive.php --}}
         {{-- @include('components.festive-lights') --}}
         <div class="container">
@@ -347,41 +393,17 @@
                                 <a href="javascript:void(0);" onclick="openModal('Download Syllabus Home Page', 'Download Syllabus');">DOWNLOAD SYLLABUS<i
                                         class="fa-solid fa-download"></i></a>
                             </div>
+                            <div class="border rounded px-3 py-2 text-secondary d-none d-lg-block"
+                                style="border-color: #000000 !important;" role="button">
+                                <a href="https://vimeo.com/1166319733" target="_blank" rel="noopener">CAMPUS TOUR<i
+                                        class="fa-brands fa-youtube"
+                                        style="font-size: 18px; margin-left: 9px; line-height: 0; position: relative; top: 3px;color:#FF0033;"></i></a>
+                            </div>
                             <div class="border rounded px-3 py-2 text-secondary campus-tour-btn d-lg-none"
                                 style="border-color: #000000 !important;" role="button">
                                 <a href="https://vimeo.com/1166319733" target="_blank">CAMPUS TOUR<i
                                         class="fa-brands fa-youtube"
                                         style="display: inline-block; width: 22px; height: 22px;font-size: 18px; margin-left: 9px; line-height: 0; position: relative; top: 3px;color:#FF0033;"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="hero-rating-box desktop-only2">
-                        <div class="hero-rating-icon">
-                            <span>20k+</span>
-                        </div>
-                        <div class="hero-rating-item-box">
-                            <div class="hero-star-icon">
-                                <ul>
-                                    <li><i class="fa-solid fa-star"></i></li>
-                                    <li><i class="fa-solid fa-star"></i></li>
-                                    <li><i class="fa-solid fa-star"></i></li>
-                                    <li><i class="fa-solid fa-star"></i></li>
-                                    <li><i class="fa-solid fa-star"></i></li>
-                                </ul>
-                            </div>
-                            <div class="hero-rating-num">
-                                <span>(4.8 Ratings)</span>
-                            </div>
-                            <div class="hero-rating-des">
-                                <p>Successful Learners</p>
-                            </div>
-                        </div>
-                        <div class="hero-button">
-                            <div class="border rounded px-3 py-2 text-secondary mt-4"
-                                style="border-color: #000000 !important;" role="button">
-                                <a href="https://vimeo.com/1166319733" target="_blank">CAMPUS TOUR<i
-                                        class="fa-brands fa-youtube"
-                                        style="font-size: 22px; margin-left: 9px; line-height: 0; position: relative; top: 3px;color:#FF0033;"></i></a>
                             </div>
                         </div>
                     </div>
@@ -421,92 +443,16 @@
                     </div>
                 </div>
             </div>
+            <div class="home-proof-grid" aria-label="Digicrome ratings and outcomes">
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">20k+</p><p class="home-proof-label">Successful Learners</p><p class="home-proof-note">Building career-ready skills</p></div></article>
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span><div><p class="home-proof-value">4.8 / 5</p><p class="home-proof-label">Learner Rating</p><p class="home-proof-note">Based on learner ratings</p></div></article>
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span><div><p class="home-proof-value">130+</p><p class="home-proof-label">Expert Instructors</p><p class="home-proof-note">Learn from industry experts</p></div></article>
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Hiring Partners</p><p class="home-proof-note">Placement assistance</p></div></article>
+            </div>
         </div>
     </section>
     {{-- Festive greeting + quotes. Renders nothing outside the dates in config/festive.php --}}
     {{-- @include('components.festive-greeting') --}}
-    <section class="feature-area style-one">
-        <div class="container">
-            <div class="row align-items-center section-title-space">
-                <div class="col-lg-6">
-                    <div class="section-sub-title pt-6" style="    margin-top: 50px;">
-                        <h2>core features</h2>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="section_title">
-                        <h3 style="font-size: 30px; font-weight: bold;">Gain Expertise & Hands-On Advancement in Your Career with the Best Industry Experts!</h3>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
-                    <div class="single-feature-box box-3">
-                        <div class="feature-icon">
-                            <img loading="lazy"src="{{ asset('assets/images/home-one/feature-icon1.webp') }}"
-                                alt="digicrome feature-icon" title="digicrome feature-icon">
-                        </div>
-                        <div class="feature-content">
-                            <h4 class="feature-title">450+ Hiring Partners</h4>
-                            <p class="feature-desc">We provide placement assistance and have partnered with 450+ global companies to help students find job opportunities.</p>
-                        </div>
-                        <div class="educate-hover-box hover-bx"></div>
-                        <div class="educate-hover-box hover-bx2"></div>
-                        <div class="educate-hover-box hover-bx3"></div>
-                        <div class="educate-hover-box hover-bx4"></div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
-                    <div class="single-feature-box box-3">
-                        <div class="feature-icon">
-                            <img loading="lazy"src="{{ asset('assets/images/home-one/feature-icon2.webp') }}"
-                                alt="digicrome feature-icon" title="digicrome feature-icon">
-                        </div>
-                        <div class="feature-content">
-                            <h4 class="feature-title">45+ Relevant Projects</h4>
-                            <p class="feature-desc">Work on our industry-based live projects to harness top-level industry experience and make your way to a winning career opportunity.</p>
-                        </div>
-                        <div class="educate-hover-box hover-bx"></div>
-                        <div class="educate-hover-box hover-bx2"></div>
-                        <div class="educate-hover-box hover-bx3"></div>
-                        <div class="educate-hover-box hover-bx4"></div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
-                    <div class="single-feature-box box-3">
-                        <div class="feature-icon">
-                            <img loading="lazy"src="{{ asset('assets/images/home-one/feature-icon3.webp') }}"
-                                alt="digicrome feature-icon" title="digicrome feature-icon">
-                        </div>
-                        <div class="feature-content">
-                            <h4 class="feature-title">60+ Case Studies</h4>
-                            <p class="feature-desc">Access 60+ relevant case studies and assignments to build a strong foundation. Get 24/7 assistance available for assignments.</p>
-                        </div>
-                        <div class="educate-hover-box hover-bx"></div>
-                        <div class="educate-hover-box hover-bx2"></div>
-                        <div class="educate-hover-box hover-bx3 "></div>
-                        <div class="educate-hover-box hover-bx4"></div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
-                    <div class="single-feature-box box-3">
-                        <div class="feature-icon">
-                            <img loading="lazy"src="{{ asset('assets/images/home-one/feature-icon3.webp') }}"
-                                alt="digicrome feature-icon" title="digicrome feature-icon">
-                        </div>
-                        <div class="feature-content">
-                            <h4 class="feature-title">Job Ready Program</h4>
-                            <p class="feature-desc">The placement cell is dedicated to students completing the course; we help secure job opportunities. So far, 5,000+ students have been employed.</p>
-                        </div>
-                        <div class="educate-hover-box hover-bx"></div>
-                        <div class="educate-hover-box hover-bx2"></div>
-                        <div class="educate-hover-box hover-bx3"></div>
-                        <div class="educate-hover-box hover-bx4"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
     {{-- <section class="ai-banner-section">
 
         <div class="connect-btn-wrapper">
@@ -1420,13 +1366,11 @@
                                         alt="choose-icon1" title="choose-icon1">450 +
                                     Global Companies</li>
                                 <li><img loading="lazy"src="{{ asset('assets/images/home-one/choose-icon2.webp') }}"
-                                        alt="choose-icon2" title="choose-icon2">12-15 LPA
-                                    Average CTC</li>
+                                        alt="choose-icon2" title="choose-icon2">20,000+ Career Transitions</li>
                                 <li><img loading="lazy"src="{{ asset('assets/images/home-one/choose-icon3.webp') }}"
-                                        alt="choose-icon3" title="choose-icon3">25-27 LPA
-                                    Highest CTC</li>
+                                        alt="choose-icon3" title="choose-icon3">1:1 Expert Mentorship</li>
                                 <li><img loading="lazy"src="{{ asset('assets/images/home-one/choose-icon4.webp') }}"
-                                        alt="choose-icon4" title="choose-icon4">80 %
+                                        alt="choose-icon4" title="choose-icon4">120 %
                                     Average Hike</li>
                             </ul>
                         </div>

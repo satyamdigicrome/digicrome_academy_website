@@ -10,15 +10,15 @@
 
         <div class="acta-panel" data-acta-panel="learners">
             <span class="acta-badge">FOR LEARNERS</span>
-            <h2 class="acta-title">Launch A Career in Data & AI</h2>
-            <p class="acta-sub">Be Career-Ready.</p>
+            <h2 class="acta-title">Explore Our Courses</h2>
+            <p class="acta-sub">Data Science, AI, ML, Cybersecurity & More.</p>
             <a href="{{ route('course') }}" class="acta-btn acta-btn-dark">Explore All Courses</a>
         </div>
 
         <div class="acta-panel" data-acta-panel="teams">
             <span class="acta-badge">FOR ORGANIZATIONS</span>
-            <h2 class="acta-title">Build a Future-Ready AI</h2>
-            <p class="acta-sub">Upskill your team with Data & AI.</p>
+            <h2 class="acta-title">Build a Future-Ready Team</h2>
+            <p class="acta-sub">Upskill your team with Data Science, AI & More.</p>
             <a href="{{ route('corporate_services') }}" class="acta-btn acta-btn-light">Talk to Us</a>
         </div>
     </div>
@@ -84,14 +84,22 @@
         margin-bottom: 18px;
     }
 
-    .acta-title,
-    .acta-sub {
+    .acta-title{
         width: 100%;
         margin: 0;
         font-size: clamp(22px, 2.6vw, 30px);
         line-height: 1.12;
         letter-spacing: -.02em;
         font-weight: 500;
+    }
+    
+    .acta-sub {
+        width: 100%;
+        margin: 0;
+        font-size: clamp(16px, 2.6vw, 20px);
+        line-height: 1.5;
+        letter-spacing: -.02em;
+        font-weight: 400;
     }
 
     .acta-title {
