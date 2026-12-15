@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/home.css') }}">
     <style>
         /* Compact home hero and the two card rows beneath it. */
-        .hero_area.style-one.home-hero-compact { height: auto !important; min-height: 0; padding: 0; margin-top: 0; overflow: visible; }
+        .hero_area.style-one.home-hero-compact { height: auto !important; min-height: 0; padding: 20px 0 0; margin-top: 0; overflow: visible; }
         .home-hero-compact .hero_content { max-width: 100%; }
         .home-hero-compact .hero_content h5 { margin-bottom: 10px; }
         section.hero_area.style-one.home-hero-compact .hero_content h1 { font-size: clamp(32px, 3.1vw, 45px); line-height: 1.08; font-weight: 600; margin-bottom: 14px; }
@@ -44,7 +44,7 @@
             .home-hero-compact .hero-rating-box { display: none !important; }
         }
         @media (max-width: 991.98px) {
-            .hero_area.style-one.home-hero-compact { height: auto !important; padding: 0; }
+            .hero_area.style-one.home-hero-compact { height: auto !important; padding: 16px 0 0; }
             .home-hero-compact > .container > .row > .col-lg-6:first-child,
             .home-hero-compact > .container > .row > .col-lg-6:last-child { flex: 0 0 100%; max-width: 100%; }
             section.hero_area.style-one.home-hero-compact .hero-thumb-wrapper { max-width: 560px; }
