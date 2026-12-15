@@ -29,6 +29,11 @@
         .home-proof-grid { position: relative; z-index: 2; margin: 4px 0 28px; }
         .home-proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border: 1px solid #f0e8dc; border-radius: 22px; box-shadow: 0 16px 38px rgba(26,20,71,.12); overflow: hidden; }
         .home-proof-card { display: flex; align-items: center; gap: 13px; min-height: 112px; padding: 20px 24px; }
+        a.home-proof-campus-tour { position: relative; color: inherit; text-decoration: none; background: linear-gradient(135deg, #fff8ed 0%, #fff 100%); box-shadow: inset 0 0 0 2px rgba(242,156,18,.38); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+        a.home-proof-campus-tour .home-proof-value { color: #b86b00; }
+        a.home-proof-campus-tour .home-proof-note::after { content: " ↗"; color: #b86b00; font-weight: 700; }
+        a.home-proof-campus-tour:hover, a.home-proof-campus-tour:focus-visible { color: inherit; background: #fff1d8; box-shadow: inset 0 0 0 2px #f29c12; }
+        a.home-proof-campus-tour:focus-visible { outline: 3px solid #1a1447; outline-offset: -5px; }
         .home-proof-card + .home-proof-card { border-left: 1px solid #f0e8dc; }
         .home-proof-icon { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #f29c12; background: #fff8ed; font-size: 19px; }
         .home-proof-value { margin: 0; color: #17172a; font-size: 25px; line-height: 1.05; font-weight: 750; }
@@ -385,6 +390,7 @@
                         <p>Master the <strong>most sought-after skills</strong> for today's and tomorrow's job market, and
                             position yourself as the top choice for employers in your industry.</p>
                         <div class="hero-button d-flex flex-wrap" style="row-gap: 14px;">
+                            <div class="hero-download-actions">
                             <div class="hero-btn">
                                 <a href="javascript:void(0);" onclick="openPlacementModal();">PLACEMENT REPORT<i
                                         class="fa-solid fa-download"></i></a>
@@ -393,17 +399,6 @@
                                 <a href="javascript:void(0);" onclick="openModal('Download Syllabus Home Page', 'Download Syllabus');">DOWNLOAD SYLLABUS<i
                                         class="fa-solid fa-download"></i></a>
                             </div>
-                            <div class="border rounded px-3 py-2 text-secondary d-none d-lg-block"
-                                style="border-color: #000000 !important;" role="button">
-                                <a href="https://vimeo.com/1166319733" target="_blank" rel="noopener">CAMPUS TOUR<i
-                                        class="fa-brands fa-youtube"
-                                        style="font-size: 18px; margin-left: 9px; line-height: 0; position: relative; top: 3px;color:#FF0033;"></i></a>
-                            </div>
-                            <div class="border rounded px-3 py-2 text-secondary campus-tour-btn d-lg-none"
-                                style="border-color: #000000 !important;" role="button">
-                                <a href="https://vimeo.com/1166319733" target="_blank">CAMPUS TOUR<i
-                                        class="fa-brands fa-youtube"
-                                        style="display: inline-block; width: 22px; height: 22px;font-size: 18px; margin-left: 9px; line-height: 0; position: relative; top: 3px;color:#FF0033;"></i></a>
                             </div>
                         </div>
                     </div>
@@ -443,11 +438,11 @@
                     </div>
                 </div>
             </div>
-            <div class="home-proof-grid" aria-label="Digicrome ratings and outcomes">
+            <div class="home-proof-grid" aria-label="Digicrome ratings, learners, and campus tour">
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">20k+</p><p class="home-proof-label">Successful Learners</p><p class="home-proof-note">Building career-ready skills</p></div></article>
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span><div><p class="home-proof-value">4.8 / 5</p><p class="home-proof-label">Learner Rating</p><p class="home-proof-note">Based on learner ratings</p></div></article>
-                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span><div><p class="home-proof-value">130+</p><p class="home-proof-label">Expert Instructors</p><p class="home-proof-note">Learn from industry experts</p></div></article>
-                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Hiring Partners</p><p class="home-proof-note">Placement assistance</p></div></article>
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Learners</p><p class="home-proof-note">Building skills for career growth</p></div></article>
+                <a class="home-proof-card home-proof-campus-tour" href="https://vimeo.com/1166319733" target="_blank" rel="noopener noreferrer" aria-label="Watch the Digicrome campus tour video on Vimeo"><span class="home-proof-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><div><p class="home-proof-value">Campus Tour</p><p class="home-proof-label">Explore Digicrome</p><p class="home-proof-note">Watch our campus video</p></div></a>
             </div>
         </div>
     </section>
