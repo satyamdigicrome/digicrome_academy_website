@@ -55,6 +55,8 @@
             .home-proof-card:nth-child(4) { border-top: 1px solid #f0e8dc; }
         }
         @media (max-width: 575.98px) {
+            .hero_area.style-one.home-hero-compact { padding-top: 0; }
+            section.hero_area.style-one.home-hero-compact .hero-thumb-wrapper { margin-top: 100px !important; }
             section.hero_area.style-one.home-hero-compact .hero_content h1 { font-size: 32px; }
             section.hero_area.style-one.home-hero-compact .hero_content > p { font-size: 14px; }
             .home-proof-card { min-height: 90px; padding: 13px 11px; gap: 9px; }
@@ -441,7 +443,7 @@
             <div class="home-proof-grid" aria-label="Digicrome ratings, learners, and campus tour">
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">20k+</p><p class="home-proof-label">Successful Learners</p><p class="home-proof-note">Building career-ready skills</p></div></article>
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span><div><p class="home-proof-value">4.8 / 5</p><p class="home-proof-label">Learner Rating</p><p class="home-proof-note">Based on learner ratings</p></div></article>
-                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Learners</p><p class="home-proof-note">Building skills for career growth</p></div></article>
+                <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Hiring Partners</p><p class="home-proof-note">Building skills for career growth</p></div></article>
                 <a class="home-proof-card home-proof-campus-tour" href="https://vimeo.com/1166319733" target="_blank" rel="noopener noreferrer" aria-label="Watch the Digicrome campus tour video on Vimeo"><span class="home-proof-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><div><p class="home-proof-value">Campus Tour</p><p class="home-proof-label">Explore Digicrome</p><p class="home-proof-note">Watch our campus video</p></div></a>
             </div>
         </div>
