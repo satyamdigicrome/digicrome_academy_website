@@ -565,7 +565,7 @@
                 <div class="cyber-stats">
                     <div class="row g-0">
                         <div class="col-6 col-md-3 stat-item py-1">
-                            <div class="stat-num">5000+</div>
+                            <div class="stat-num">20000+</div>
                             <div class="stat-label">Careers Transformed</div>
                         </div>
                         <div class="col-6 col-md-3 stat-item py-1">
