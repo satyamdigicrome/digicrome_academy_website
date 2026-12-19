@@ -143,6 +143,13 @@
     {{-- Festive theme (toran + petal shower). Renders nothing outside the dates in config/festive.php --}}
     @include('components.festive-season')
     @if (request()->is('/') || request()->is('home-2') || request()->is('success-stories'))
+    <style>
+        @media (max-width: 767.98px) {
+            #formModal .modal-content {
+                top: calc(50% - 55px);
+            }
+        }
+    </style>
     <div id="formModal" class="modal" id="mm">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
