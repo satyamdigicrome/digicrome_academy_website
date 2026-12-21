@@ -227,6 +227,14 @@
         })();
     </script>
     <style>
+        @media (max-width: 767.98px) {
+            /* Keep the minimized Tawk.to prompt and launcher compact on phones. */
+            #tawk-bubble-container {
+                transform: scale(.85) !important;
+                transform-origin: bottom right !important;
+            }
+        }
+
         body {
             font-family: 'Inter', sans-serif;
         }
