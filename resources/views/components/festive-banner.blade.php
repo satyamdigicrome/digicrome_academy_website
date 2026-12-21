@@ -166,6 +166,27 @@
             }
         }
 
+        /* On small phones, close the gap between the floating header, banner,
+           and the hero artwork. The homepage normally adds a large top offset
+           to that artwork to clear the floating header; the banner now does
+           that work. */
+        @media (max-width: 575.98px) {
+            .fest-banner {
+                margin-top: 160px;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            .fest-banner ~ section.hero_area.style-one.home-hero-compact {
+                padding-top: 0 !important;
+                margin-top: 0 !important;
+            }
+
+            .fest-banner ~ section.hero_area.style-one.home-hero-compact .hero-thumb-wrapper {
+                margin-top: 0 !important;
+            }
+        }
+
         /* Tablets still lay out the 40px desktop top bar, hidden under the
            floating header, so the banner only needs the rest of the gap */
         @media (min-width: 768px) and (max-width: 991.98px) {

@@ -7,10 +7,11 @@
 @php
     $festive = \App\Support\FestiveSeason::decor();
     $isDurga = $festive && $festive['key'] === 'durga-puja';
+    $isChristmas = $festive && $festive['key'] === 'christmas';
 @endphp
 
 @if ($festive)
-    <section class="fest-greet {{ $isDurga ? 'fest-greet--durga' : 'fest-greet--diwali' }}"
+    <section class="fest-greet {{ $isDurga ? 'fest-greet--durga' : ($isChristmas ? 'fest-greet--christmas' : 'fest-greet--diwali') }}"
         aria-label="{{ $festive['eyebrow'] }} greetings from Digicrome">
         <div class="container">
             <div class="fest-greet__card">
@@ -44,15 +45,17 @@
                         @endif
                     </figure>
 
-                    <div class="fest-greet__actions">
-                        <a href="{{ route('refer_and_earn') }}" class="fest-greet__btn fest-greet__btn--primary">
-                            Gift a Friend Data Science
-                        </a>
-                        <button type="button" class="fest-greet__btn fest-greet__btn--ghost"
-                            data-fest-enquire="{{ $festive['lead_source'] }}">
-                            Start Learning This Festive Season
-                        </button>
-                    </div>
+                    @unless ($isChristmas)
+                        <div class="fest-greet__actions">
+                            <a href="{{ route('refer_and_earn') }}" class="fest-greet__btn fest-greet__btn--primary">
+                                Gift a Friend Data Science
+                            </a>
+                            <button type="button" class="fest-greet__btn fest-greet__btn--ghost"
+                                data-fest-enquire="{{ $festive['lead_source'] }}">
+                                Start Learning This Festive Season
+                            </button>
+                        </div>
+                    @endunless
                 </div>
 
                 <div class="fest-greet__art" aria-hidden="true">
@@ -109,6 +112,20 @@
                             <use href="#festShiuli" class="fest-greet__float fest-greet__float--late" x="282" y="80" />
                             <use href="#festShiuli" class="fest-greet__float" x="268" y="196" />
                             <use href="#festShiuli" class="fest-greet__float fest-greet__float--late" x="58" y="168" />
+                        </svg>
+                    @elseif ($isChristmas)
+                        <svg viewBox="0 0 320 260">
+                            <defs>
+                                <radialGradient id="christmasHalo"><stop stop-color="#d9f1e4" stop-opacity=".45"/><stop offset="1" stop-color="#d9f1e4" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="christmasGift" x2="0" y2="1"><stop stop-color="#e4515a"/><stop offset="1" stop-color="#a92737"/></linearGradient>
+                            </defs>
+                            <circle cx="160" cy="132" r="116" fill="url(#christmasHalo)"/>
+                            <path d="M160 24 94 132h132L160 24Z" fill="#2f8a63"/><path d="m160 60-51 86h102L160 60Z" fill="#267650"/><path d="m160 96-31 61h62l-31-61Z" fill="#1e6547"/>
+                            <path d="M150 151h20v45h-20z" fill="#76523b"/>
+                            <path d="M76 181h72v54H76z" fill="url(#christmasGift)"/><path d="M108 181h12v54h-12z" fill="#f2d98c"/><path d="M70 171h84v14H70z" fill="#d43b49"/><path d="M112 170c-24-17-14-32 0-19 12-16 25 2 0 19Z" fill="none" stroke="#f2d98c" stroke-width="6"/>
+                            <path d="M174 194h66v41h-66z" fill="#f2d98c"/><path d="M201 194h11v41h-11z" fill="#2f8a63"/><path d="M169 185h76v12h-76z" fill="#e9c96f"/>
+                            <path d="m160 12 4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#f2d98c"/>
+                            <circle class="fest-greet__spark" cx="62" cy="94" r="3" fill="#fff"/><circle class="fest-greet__spark fest-greet__spark--late" cx="260" cy="112" r="4" fill="#d8f2ff"/><circle class="fest-greet__spark" cx="272" cy="70" r="2.5" fill="#fff"/>
                         </svg>
                     @else
                         {{-- A diya under a string of festive lights --}}
@@ -185,6 +202,12 @@
                 radial-gradient(rgba(255, 225, 150, .16) 1px, transparent 1.6px) 0 0 / 22px 22px,
                 linear-gradient(135deg, #100c31 0%, #1a1447 50%, #2b1a68 100%);
             --fg-border: linear-gradient(#ffc135 0 2px, transparent 2px 5px, rgba(255, 193, 53, .55) 5px 6px, transparent 6px);
+        }
+
+        .fest-greet--christmas {
+            --fg-accent:#f2d98c;
+            --fg-bg:radial-gradient(circle at 78% 42%,rgba(229,94,101,.2),transparent 43%),radial-gradient(circle at 12% 90%,rgba(48,128,91,.18),transparent 38%),linear-gradient(130deg,#461721 0%,#77212d 48%,#52202b 100%);
+            --fg-border:linear-gradient(90deg,#c93443 0 22%,#f2d98c 22% 25%,#2d8a62 25% 48%,#f2d98c 48% 51%,#c93443 51% 74%,#f2d98c 74% 77%,#2d8a62 77%);
         }
 
         .fest-greet__card {

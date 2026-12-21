@@ -13,10 +13,13 @@
 @endphp
 
 @if ($festive)
+    @if (($festive['key'] ?? '') !== 'christmas')
     @php
         $colors = $festive['key'] === 'durga-puja'
             ? ['#ffc135', '#ff6b4a', '#ffd36b', '#ff9f1c']
-            : ['#ffc135', '#ff8a3d', '#ff5fa2', '#5fe3c0', '#9ec5ff'];
+            : ($festive['key'] === 'christmas'
+                ? ['#e63946', '#f5d77a', '#3bc28a', '#fff4dc', '#72c9e8']
+                : ['#ffc135', '#ff8a3d', '#ff5fa2', '#5fe3c0', '#9ec5ff']);
 
         // A fixed, evenly scattered pattern (no randomness), so the header
         // looks the same on every load and the lights never clump together.
@@ -126,4 +129,5 @@
                 style="--x:{{ $l['x'] }}%;--dx:{{ $l['drift'] }}px;--s:{{ $l['size'] }}px;--t:{{ $l['fall'] }}s;--d:{{ $l['delay'] }}s;--c:{{ $l['color'] }}"></span>
         @endforeach
     </div>
+    @endif
 @endif

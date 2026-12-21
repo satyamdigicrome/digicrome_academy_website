@@ -90,13 +90,9 @@ return [
             ],
         ],
 
-        // "Something big is coming" teaser. Not a festival: 'banner_only'
-        // shows just the homepage banner above the hero, without the lights,
-        // sparkle shower or header greeting. Change 'ends' to the launch date
-        // (or delete this block) to take it down.
         'coming-soon' => [
             'starts' => '2026-11-13',
-            'ends' => '2026-12-31',
+            'ends' => '2026-11-30',
 
             'banner_only' => true,
 
@@ -109,6 +105,27 @@ return [
             ],
 
             'lead_source' => 'Website Coming Soon banner',
+        ],
+
+        // A site-wide winter theme for the Christmas season.
+        'christmas' => [
+            'starts' => '2026-12-01',
+            'ends' => '2026-12-31',
+            // 'banner_only' => true,
+            'eyebrow' => 'Merry Christmas',
+            'banner' => [
+                'desktop' => ['src' => 'assets/images/festive/christmas-banner-desktop.webp', 'width' => 2172, 'height' => 724],
+                'mobile' => ['src' => 'assets/images/festive/christmas-banner-mobile.webp', 'width' => 1672, 'height' => 941],
+                'alt' => 'Merry Christmas from Digicrome. Give the gift of a brighter career with Data Science and AI.',
+            ],
+            'title' => 'Give the gift of a brighter career this Christmas',
+            'text' => 'Make this season shine with practical skills, expert guidance, and a fresh start for the year ahead.',
+            'lead_source' => 'Website Christmas offer',
+            'quotes' => [
+                'Make room under the tree for a new skill and a brighter career.',
+                'A little learning can make the year ahead shine.',
+                'Warm wishes for a season full of growth and new beginnings.',
+            ],
         ],
 
     ],

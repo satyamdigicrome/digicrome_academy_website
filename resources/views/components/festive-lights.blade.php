@@ -13,11 +13,14 @@
 @endphp
 
 @if ($festive)
+    @if (($festive['key'] ?? '') !== 'christmas')
     @php
         // Durga Puja: pandal golds, reds and warm white. Diwali: every colour.
         $palette = $festive['key'] === 'durga-puja'
             ? ['#ffd36b', '#ff4d4d', '#fff1c9', '#ff8a3d']
-            : ['#ffd36b', '#ff8a3d', '#ff5fa2', '#5fe3c0', '#7cb8ff'];
+            : ($festive['key'] === 'christmas'
+                ? ['#d83b4b', '#f1d477', '#35b77b', '#dff5ff', '#7bc9e8']
+                : ['#ffd36b', '#ff8a3d', '#ff5fa2', '#5fe3c0', '#7cb8ff']);
 
         // swag = distance between hooks, sag = how far the wire droops between them
         $g = ['width' => 2560, 'height' => 80, 'swag' => 400, 'sag' => 44, 'top' => 4, 'gap' => 40];
@@ -158,4 +161,5 @@
             });
         });
     </script>
+    @endif
 @endif

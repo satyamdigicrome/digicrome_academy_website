@@ -1,3 +1,4 @@
+@include('components.christmas-sale-strip')
 <div class="header-top-area">
     <div class="container-fluid">
         <div class="row header-top">

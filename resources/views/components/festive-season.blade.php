@@ -14,6 +14,7 @@
 
     if ($festive) {
         $isDurga = $festive['key'] === 'durga-puja';
+        $isChristmas = $festive['key'] === 'christmas';
 
         $svgUrl = fn (string $body, string $viewBox) => 'data:image/svg+xml,' . rawurlencode(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' . $viewBox . '">' . $body . '</svg>'
@@ -30,14 +31,24 @@
             'marigold' => $svgUrl('<path d="' . $petal . '" fill="#ff9800"/>', '-10 -10 20 20'),
             'hibiscus' => $svgUrl('<path d="M0-8C6-6 6 4 0 8C-6 4-6-6 0-8z" fill="#d32f2f"/>', '-10 -10 20 20'),
             'star' => $svgUrl('<path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2z" fill="#ffc135"/>', '-10 -10 20 20'),
+            'snow' => $svgUrl('<path d="M0-8v16M-7-4l14 8M7-4L-7 4" stroke="#eaf8ff" stroke-width="2" stroke-linecap="round"/><circle r="1.3" fill="#fff"/>', '-10 -10 20 20'),
         ];
 
-        $showerTypes = $isDurga ? ['shiuli', 'shiuli', 'marigold', 'hibiscus'] : ['star', 'star', 'ember'];
+        $showerTypes = $isDurga ? ['shiuli', 'shiuli', 'marigold', 'hibiscus'] : ($isChristmas ? ['snow', 'snow', 'star'] : ['star', 'star', 'ember']);
     }
 @endphp
 
 @if ($festive)
     <style>
+        @if (($festive['key'] ?? '') === 'christmas')
+            .fest-christmas .header-top-area { display:none; }
+            .fest-christmas .educate-header-area,.fest-christmas .mobile-menu-area { box-shadow:0 10px 30px rgba(11,47,40,.13); }
+            .fest-christmas ::selection { background:#b8e7d1; color:#123a30; }
+            .christmas-snow { position:fixed; inset:0; z-index:1000; overflow:hidden; pointer-events:none; }
+            .christmas-snow i { position:absolute; top:-12px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 5px rgba(255,255,255,.5); animation:christmasSnow var(--t) linear var(--d) infinite; }
+            @keyframes christmasSnow { to { transform:translate3d(var(--drift),105vh,0); opacity:.15; } }
+        @endif
+
         /* ---------- One-time petal / sparkle shower ---------- */
         .fest-shower {
             position: fixed;
@@ -94,6 +105,24 @@
 
     <script>
         (function () {
+            @if (($festive['key'] ?? '') === 'christmas')
+                if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                    var snow = document.createElement('div');
+                    snow.className = 'christmas-snow';
+                    snow.setAttribute('aria-hidden', 'true');
+                    for (var i = 0; i < 22; i++) {
+                        var flake = document.createElement('i');
+                        flake.style.setProperty('--x', (Math.random() * 100) + '%');
+                        flake.style.setProperty('--s', (2 + Math.random() * 4) + 'px');
+                        flake.style.setProperty('--t', (12 + Math.random() * 12) + 's');
+                        flake.style.setProperty('--d', (-Math.random() * 24) + 's');
+                        flake.style.setProperty('--drift', ((Math.random() - .5) * 55) + 'px');
+                        snow.appendChild(flake);
+                    }
+                    document.body.appendChild(snow);
+                }
+                return;
+            @endif
             var types = @json($showerTypes);
             var seenKey = 'fest-shower-{{ $festive['key'] }}';
 

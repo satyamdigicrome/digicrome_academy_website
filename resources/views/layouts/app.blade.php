@@ -6,7 +6,7 @@
     @stack('styles')
 </head>
 
-<body>
+<body class="{{ (\App\Support\FestiveSeason::decor()['key'] ?? null) === 'christmas' ? 'fest-christmas' : '' }}">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLXJ6MV" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
     {{-- <style>
@@ -146,7 +146,7 @@
     <style>
         @media (max-width: 767.98px) {
             #formModal .modal-content {
-                top: calc(50% - 125px);
+                top: calc(50% - 155px);
             }
         }
     </style>

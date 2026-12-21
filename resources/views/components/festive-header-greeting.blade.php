@@ -8,6 +8,7 @@
 @endphp
 
 @if ($festive)
+    @if (($festive['key'] ?? '') !== 'christmas')
     <a href="{{ route('refer_and_earn') }}" class="fest-chip">
         <svg class="fest-chip__spark" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false">
             <path d="M0-9L2-2 9 0 2 2 0 9-2 2-9 0-2-2z" />
@@ -34,6 +35,11 @@
                 text-decoration: none;
                 transition: background .25s ease, border-color .25s ease;
             }
+
+            @if (($festive['key'] ?? '') === 'christmas')
+                .fest-chip { background: linear-gradient(110deg, rgba(225, 62, 75, .16), rgba(74, 177, 126, .14)); border-color: rgba(218, 238, 208, .5); }
+                .fest-chip__spark { fill: #f4d57c; }
+            @endif
 
             .fest-chip:hover {
                 border-color: rgba(255, 211, 107, .8);
@@ -89,4 +95,5 @@
             }
         </style>
     @endonce
+    @endif
 @endif
