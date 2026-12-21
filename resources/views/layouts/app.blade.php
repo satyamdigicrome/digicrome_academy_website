@@ -146,7 +146,7 @@
     <style>
         @media (max-width: 767.98px) {
             #formModal .modal-content {
-                top: calc(50% - 55px);
+                top: calc(50% - 125px);
             }
         }
     </style>

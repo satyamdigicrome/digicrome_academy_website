@@ -200,8 +200,6 @@
             flex-direction: column;
             width: 100%;
             max-width: 360px; /* Back to compact format for small viewport */
-            /* Keep the submit button above the bottom-right Tawk.to prompt. */
-            transform: translateY(-72px);
         }
 
         .df-modal-graphic {
