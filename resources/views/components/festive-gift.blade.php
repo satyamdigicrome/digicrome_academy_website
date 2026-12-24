@@ -1,5 +1,6 @@
 {{--
-    FESTIVE GIFT — a floating gift box at the bottom centre of the homepage.
+    FESTIVE GIFT — a floating gift box at the bottom centre of every page that
+    uses layouts/app.
     Clicking it blurs the page and sends up Santa's hot-air balloon, pulling the
     festive banner behind it on ropes. The banner stops at the centre and the
     balloon flies on. Clicking the banner closes the animation and opens the enquiry form, tagged with the
@@ -13,9 +14,18 @@
     $festive = \App\Support\FestiveSeason::current();
     $gift = $festive['gift'] ?? null;
     $banner = $festive['banner'] ?? null;
+
+    // Nearly every page already carries the enquiry form (#formModal), either
+    // from the layout or its own content; add one only where there is none.
+    $hasForm = request()->is('/', 'home-2', 'success-stories')
+        || str_contains($__env->yieldContent('content'), 'id="formModal"');
 @endphp
 
 @if ($gift && $banner)
+    @unless ($hasForm)
+        @include('components.lead-form-popup')
+    @endunless
+
     <button type="button" class="fest-gift" data-fest-gift aria-haspopup="dialog"
         aria-label="{{ $gift['label'] }}" title="{{ $gift['label'] }}">
         <svg class="fest-gift__box" viewBox="0 0 64 64" aria-hidden="true">
@@ -106,7 +116,7 @@
                         <source media="(min-width: 768px)" srcset="{{ asset($banner['desktop']['src']) }}"
                             width="{{ $banner['desktop']['width'] }}" height="{{ $banner['desktop']['height'] }}">
                         <img src="{{ asset($banner['mobile']['src']) }}" width="{{ $banner['mobile']['width'] }}"
-                            height="{{ $banner['mobile']['height'] }}" alt="{{ $banner['alt'] }}">
+                            height="{{ $banner['mobile']['height'] }}" alt="{{ $banner['alt'] }}" loading="lazy">
                     </picture>
                 </button>
             </div>
@@ -349,6 +359,44 @@
             var cargo = show.querySelector('[data-fest-cargo]');
             var banner = show.querySelector('[data-fest-show-banner]');
 
+            var img = banner.querySelector('img');
+
+            // Fetch the artwork only after the page itself has finished loading
+            window.addEventListener('load', function () { img.loading = 'eager'; });
+
+            // Opens the page's enquiry form with the gift's lead source. Pages
+            // define openModal() / closeModal() differently (course pages expect
+            // a popup id), so this works on the form directly.
+            function openForm(leadSource) {
+                var modal = document.getElementById('formModal');
+                if (!modal) return;
+
+                var source = modal.querySelector('input[name="source"]');
+                var heading = modal.querySelector('h3');
+                var pageSource = source ? source.value : '';
+
+                if (source) source.value = leadSource;
+                if (heading && heading.dataset.defaultTitle) heading.textContent = heading.dataset.defaultTitle;
+                modal.style.display = modal.classList.contains('df-modal-overlay') ? 'flex' : 'block';
+
+                function closeForm(event) {
+                    if (event.target !== modal && !event.target.closest('[onclick^="closeModal"]')) return;
+                    event.stopPropagation();
+                    modal.style.display = 'none';
+                }
+                modal.addEventListener('click', closeForm, true);
+
+                // Once closed, hand the form back with the page's own source, so
+                // later enquiries from other buttons aren't counted as the gift's
+                var watcher = new MutationObserver(function () {
+                    if (modal.style.display !== 'none') return;
+                    watcher.disconnect();
+                    modal.removeEventListener('click', closeForm, true);
+                    if (source && source.value === leadSource) source.value = pageSource;
+                });
+                watcher.observe(modal, { attributes: true, attributeFilter: ['style'] });
+            }
+
             function reveal() {
                 show.classList.add('is-revealed');
             }
@@ -359,7 +407,7 @@
 
                 // Take off once the banner image is ready to paint, so it never
                 // rises as a blank card; don't hold a slow connection past 1.5s.
-                var img = banner.querySelector('img');
+                img.loading = 'eager';
                 var launched = false;
                 function launch() {
                     if (launched || !show.open) return;
@@ -381,9 +429,7 @@
 
             banner.addEventListener('click', function () {
                 show.close();
-                if (typeof openModal === 'function') {
-                    openModal(banner.getAttribute('data-fest-show-banner'));
-                }
+                openForm(banner.getAttribute('data-fest-show-banner'));
             });
 
             // The page shows through, so a click beside the banner closes it too

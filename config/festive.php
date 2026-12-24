@@ -122,7 +122,7 @@ return [
             'text' => 'Make this season shine with practical skills, expert guidance, and a fresh start for the year ahead.',
             'lead_source' => 'Website Christmas offer',
 
-            // Floating gift box on the homepage: a balloon flight that reveals
+            // Floating gift box on every page: a balloon flight that reveals
             // the banner above (components/festive-gift). Clicking that banner
             // opens the enquiry form with this lead source. Remove this block
             // to hide the gift.

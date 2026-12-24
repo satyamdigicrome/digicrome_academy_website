@@ -108,6 +108,9 @@
     <script>
         window.addEventListener('load', function() {
             setTimeout(function() {
+                // Don't interrupt the gift animation or a form that is already open
+                if (document.querySelector('dialog[open]') ||
+                    document.getElementById('formModal').style.display === 'flex') return;
                 openModal();
             }, 3000)
         });

@@ -240,6 +240,9 @@
         </div>
     @endif
     @yield('content')
+    {{-- Floating gift box on every page: balloon animation, banner, then the enquiry form.
+         Renders nothing outside the dates in config/festive.php --}}
+    @include('components.festive-gift')
 
     @if (empty($hideFooter) || $hideFooter === false)
         @include('layouts.footer')

@@ -372,8 +372,6 @@
     </section> --}}
     {{-- Festive banner (click opens the enquiry form). Renders nothing outside the dates in config/festive.php --}}
     @include('components.festive-banner')
-    {{-- Floating gift box: balloon animation that reveals the banner, then the enquiry form --}}
-    @include('components.festive-gift')
     <section class="hero_area style-one d-flex align-items-center home-hero-compact">
         {{-- Festive light canopy: renders nothing outside the dates in config/festive.php --}}
         {{-- @include('components.festive-lights') --}}
