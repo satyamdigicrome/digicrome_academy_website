@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Lead;
+use App\Mail\LeadNotificationMail;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
@@ -14,7 +15,7 @@ class LeadsController extends Controller
 {
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'mobile' => 'required|string|max:20',
             'email' => 'required|email|max:255',
@@ -49,6 +50,10 @@ class LeadsController extends Controller
             'qualification' => $request->title,
             'experience' => $request->profession,
         ]);
+        Mail::mailer(config('services.lead_email.mailer', 'support_smtp'))
+            ->to($validated['email'])
+            ->send(new LeadNotificationMail($validated));
+
         return response()->json([
             'success' => true,
             'message' => 'Lead saved successfully.',
@@ -82,6 +87,9 @@ class LeadsController extends Controller
             $message->to('digicromeleads@gmail.com')
                 ->subject('New Lead Submission - ' . ($validated['page_name'] ?? 'Course Page'));
         });
+        Mail::mailer(config('services.lead_email.mailer', 'support_smtp'))
+            ->to($validated['email'])
+            ->send(new LeadNotificationMail($validated));
 
         return redirect()->route('thank.you');
     }
@@ -121,6 +129,9 @@ class LeadsController extends Controller
             $message->to('digicromeleads@gmail.com')
                 ->subject('New Lead Submission - ' . ($validated['page_name'] ?? 'Course Page'));
         });
+        Mail::mailer(config('services.lead_email.mailer', 'support_smtp'))
+            ->to($validated['email'])
+            ->send(new LeadNotificationMail($validated));
 
         // Redirect to thank you with brochure URL in session
         return redirect()->route('thankyou')->with('brochure', $brochureUrl);
@@ -131,7 +142,7 @@ class LeadsController extends Controller
      */
     public function websiteLead(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'nullable|email|max:255|required_without_all:mobile,phone,number',
             'mobile' => 'nullable|string|max:255|required_without_all:email,phone,number',
@@ -162,7 +173,6 @@ class LeadsController extends Controller
             'state' => ' ',
             'country' => $request->input('country', 'India'),
             'profession' => $request->input('profession') ?: $request->input('experience') ?? '',
-            // The CRM has no company field; corporate leads carry the company name here.
             'designation' => $request->input('comp_name') ?: ' ',
             'course_id' => $request->title == 'AISS' ? '2' : '1',
             'lead_source' => 'Website',
@@ -171,6 +181,17 @@ class LeadsController extends Controller
         if ($error !== null) {
             return back()->withInput()->withErrors(['lead' => $error]);
         }
+        Lead::create([
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'phone' => $number,
+            'address' => $request->input('address'),
+            'qualification' => $request->input('title') ?: '',
+            'experience' => $request->input('profession') ?: $request->input('experience') ?? '',
+        ]);
+        Mail::mailer(config('services.lead_email.mailer', 'support_smtp'))
+            ->to($validated['email'])
+            ->send(new LeadNotificationMail($validated));
 
         return redirect()->route('thank.you');
     }

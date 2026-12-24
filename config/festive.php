@@ -121,6 +121,16 @@ return [
             'title' => 'Give the gift of a brighter career this Christmas',
             'text' => 'Make this season shine with practical skills, expert guidance, and a fresh start for the year ahead.',
             'lead_source' => 'Website Christmas offer',
+
+            // Floating gift box on the homepage: a balloon flight that reveals
+            // the banner above (components/festive-gift). Clicking that banner
+            // opens the enquiry form with this lead source. Remove this block
+            // to hide the gift.
+            'gift' => [
+                'label' => 'Open your Christmas gift',
+                'lead_source' => 'Website Christmas Gift Box',
+            ],
+
             'quotes' => [
                 'Make room under the tree for a new skill and a brighter career.',
                 'A little learning can make the year ahead shine.',

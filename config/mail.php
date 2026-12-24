@@ -49,6 +49,18 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        'support_smtp' => [
+            'transport' => 'smtp',
+            'scheme' => env('LEAD_MAIL_SCHEME'),
+            'url' => env('LEAD_MAIL_URL'),
+            'host' => env('LEAD_MAIL_HOST', 'smtp.gmail.com'),
+            'port' => env('LEAD_MAIL_PORT', 587),
+            'username' => env('LEAD_MAIL_USERNAME'),
+            'password' => env('LEAD_MAIL_PASSWORD'),
+            'timeout' => null,
+            'local_domain' => env('LEAD_MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

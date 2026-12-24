@@ -240,6 +240,10 @@
         let modalSource = null;
         window.addEventListener('load', function() {
             setTimeout(function() {
+                // Don't interrupt the gift animation, or reset the source of a
+                // form the visitor has already opened themselves.
+                if (document.querySelector('dialog[open]') ||
+                    document.getElementById('formModal').style.display === 'block') return;
                 openModal();
             }, 3000);
         });
@@ -368,6 +372,8 @@
     </section> --}}
     {{-- Festive banner (click opens the enquiry form). Renders nothing outside the dates in config/festive.php --}}
     @include('components.festive-banner')
+    {{-- Floating gift box: balloon animation that reveals the banner, then the enquiry form --}}
+    @include('components.festive-gift')
     <section class="hero_area style-one d-flex align-items-center home-hero-compact">
         {{-- Festive light canopy: renders nothing outside the dates in config/festive.php --}}
         {{-- @include('components.festive-lights') --}}
