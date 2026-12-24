@@ -123,11 +123,11 @@ return [
             'lead_source' => 'Website Christmas offer',
 
             // Floating gift box on every page: a balloon flight that reveals
-            // the banner above (components/festive-gift). Clicking that banner
-            // opens the enquiry form with this lead source. Remove this block
-            // to hide the gift.
+            // the banner above (components/festive-gift), then opens the enquiry
+            // form with this lead source. 'label' is the text on the green bar.
+            // Remove this block to hide the gift.
             'gift' => [
-                'label' => 'Open your Christmas gift',
+                'label' => 'Avail the Discount',
                 'lead_source' => 'Website Christmas Gift Box',
             ],
 

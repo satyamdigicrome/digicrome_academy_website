@@ -2,9 +2,10 @@
     FESTIVE GIFT — a floating gift box at the bottom centre of every page that
     uses layouts/app.
     Clicking it blurs the page and sends up Santa's hot-air balloon, pulling the
-    festive banner behind it on ropes. The banner stops at the centre and the
-    balloon flies on. Clicking the banner closes the animation and opens the enquiry form, tagged with the
-    gift's own lead source.
+    festive banner behind it on ropes. The banner stops at the centre for a
+    second while the balloon flies on, then the show closes by itself (or as soon
+    as the banner is clicked) and the enquiry form opens, tagged with the gift's
+    own lead source. Closing the show early does not open the form.
 
     Shown only while the live phase in config/festive.php has a 'gift' block. It
     reuses that phase's 'banner' artwork (desktop / mobile), so changing the
@@ -26,8 +27,7 @@
         @include('components.lead-form-popup')
     @endunless
 
-    <button type="button" class="fest-gift" data-fest-gift aria-haspopup="dialog"
-        aria-label="{{ $gift['label'] }}" title="{{ $gift['label'] }}">
+    <button type="button" class="fest-gift" data-fest-gift aria-haspopup="dialog">
         <svg class="fest-gift__box" viewBox="0 0 64 64" aria-hidden="true">
             <path d="M10 27l22 6v27l-20-6z" fill="#e0294f" />
             <path d="M54 27l-22 6v27l20-6z" fill="#b81c40" />
@@ -51,6 +51,12 @@
             <path d="M31 17C27 16 22 13.5 23 11 24 9 29 12.5 31 17zM33 17C37 16 42 13.5 41 11 40 9 35 12.5 33 17z" fill="#d98d0c" />
             <circle cx="32" cy="18.5" r="3.2" fill="#ffdf7e" />
         </svg>
+        {{-- The offer, curved inside the circle's edge; the bar replaces it on hover --}}
+        <svg class="fest-gift__arc" viewBox="-42 -42 84 84" aria-hidden="true">
+            <path id="festGiftArc" d="M-25.4 17.8A31 31 0 1 1 25.4 17.8" fill="none" />
+            <text text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs"><textPath href="#festGiftArc" startOffset="50%" textLength="130" lengthAdjust="spacingAndGlyphs">{{ \Illuminate\Support\Str::upper($gift['label']) }}</textPath></text>
+        </svg>
+        <span class="fest-gift__label">{{ $gift['label'] }}</span>
     </button>
 
     <dialog class="fest-show" data-fest-show aria-label="{{ $festive['eyebrow'] }}">
@@ -130,34 +136,105 @@
     </dialog>
 
     <style>
-        /* ---------- Floating gift ---------- */
+        /* ---------- Floating gift: a green circle that opens into a bar ---------- */
         .fest-gift {
+            --gift-size: 80px;
             position: fixed;
-            left: 50%;
+            left: 0;
+            right: 0;
             bottom: 72px; /* clears the "Reach us instantly" bar */
             z-index: 1001; /* over the contact bar and snow, under the form popup */
-            display: grid;
-            place-items: center;
-            width: 84px;
-            height: 84px;
-            margin-left: -42px;
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            height: var(--gift-size);
+            margin: 0 auto;
             padding: 0;
             border: 0;
-            border-radius: 50%;
-            background: #81c995;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+            border-radius: 999px;
+            background: none;
             cursor: pointer;
             animation: festGiftIn .6s cubic-bezier(.3, 1.6, .5, 1) .6s both;
         }
 
+        /* The visible green shape. On hover it slims down into the bar while the
+           button itself keeps its full height, so the pointer never falls off
+           the edge and makes it flicker. */
+        .fest-gift::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: 999px;
+            background: #81c995;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+            transition: inset .3s ease, background .3s ease;
+        }
+
         .fest-gift__box {
-            width: 66%;
-            height: 66%;
-            transform-origin: 50% 90%;
+            flex: none;
+            width: calc(var(--gift-size) * .6);
+            height: calc(var(--gift-size) * .6);
+            margin: 0 calc(var(--gift-size) * .2);
+            translate: 0 5%; /* leaves room for the curved text */
+            transition: translate .3s ease, scale .3s ease, margin .3s ease;
+            transform-origin: 50% 50%;
             animation: festGiftWiggle 4s ease-in-out 2s infinite;
         }
 
-        .fest-gift:hover { background: #93d6a5; }
+        /* Lies entirely within the circle, so the button is one hover target */
+        .fest-gift__arc {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: var(--gift-size);
+            height: var(--gift-size);
+            max-width: none;
+            pointer-events: none;
+            transition: opacity .2s ease;
+        }
+
+        .fest-gift__arc text {
+            fill: #1a1447;
+            font: 800 10.5px/1 Arial, Helvetica, sans-serif;
+        }
+
+        .fest-gift__label {
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+            color: #1a1447;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+            white-space: nowrap;
+            transition: max-width .45s ease, padding .45s ease, opacity .3s ease;
+        }
+
+        .fest-gift:focus-visible .fest-gift__label {
+            max-width: 260px;
+            padding-right: 22px;
+            opacity: 1;
+        }
+
+        .fest-gift:focus-visible .fest-gift__arc { opacity: 0; }
+        .fest-gift:focus-visible .fest-gift__box { translate: none; scale: .72; margin: 0 2px 0 8px; }
+        .fest-gift:focus-visible::before { inset: 15px 0; }
+
+        /* Mouse only: a tap would leave the bar stuck open on touch screens */
+        @media (hover: hover) {
+            .fest-gift:hover .fest-gift__label {
+                max-width: 260px;
+                padding-right: 22px;
+                opacity: 1;
+            }
+
+            .fest-gift:hover .fest-gift__arc { opacity: 0; }
+            .fest-gift:hover .fest-gift__box { translate: none; scale: .72; margin: 0 2px 0 8px; }
+            .fest-gift:hover::before { inset: 15px 0; }
+        }
+
+        .fest-gift:hover::before { background: #93d6a5; }
 
         .fest-gift:focus-visible {
             outline: 3px solid #1a1447;
@@ -233,7 +310,7 @@
         .fest-show.is-revealed .fest-show__balloon {
             translate: 0 -65vh;
             visibility: hidden;
-            transition: translate 1.8s cubic-bezier(.5, 0, .8, .6), visibility 0s 1.8s;
+            transition: translate .9s cubic-bezier(.5, 0, .8, .6), visibility 0s .9s;
         }
 
         .fest-show__wave {
@@ -291,13 +368,17 @@
 
         @media (max-width: 767.98px) {
             .fest-gift {
-                bottom: 14px; /* level with the WhatsApp / call buttons */
-                width: 62px;
-                height: 62px;
-                margin-left: -31px;
+                --gift-size: 72px;
+                bottom: 12px; /* between the call and chat buttons */
             }
 
+
             .fest-show__banner { border-width: 3px; border-radius: 14px; }
+        }
+
+        /* Very narrow phones: lift it clear of the call button */
+        @media (max-width: 359.98px) {
+            .fest-gift { bottom: 84px; }
         }
 
         @keyframes festGiftIn {
@@ -397,8 +478,20 @@
                 watcher.observe(modal, { attributes: true, attributeFilter: ['style'] });
             }
 
+            var BANNER_TIME = 1000; // how long the banner stays before the form opens (ms)
+            var formTimer;
+
+            // The banner has arrived: let it be seen, then move on to the form
             function reveal() {
                 show.classList.add('is-revealed');
+                clearTimeout(formTimer);
+                formTimer = setTimeout(goToForm, BANNER_TIME);
+            }
+
+            function goToForm() {
+                if (!show.open) return;
+                show.close();
+                openForm(banner.getAttribute('data-fest-show-banner'));
             }
 
             gift.addEventListener('click', function () {
@@ -427,10 +520,7 @@
                 show.close();
             });
 
-            banner.addEventListener('click', function () {
-                show.close();
-                openForm(banner.getAttribute('data-fest-show-banner'));
-            });
+            banner.addEventListener('click', goToForm); // no need to wait
 
             // The page shows through, so a click beside the banner closes it too
             stage.addEventListener('click', function (event) {
@@ -439,6 +529,7 @@
 
             // Runs however the show is closed: button, banner, outside click or Esc
             show.addEventListener('close', function () {
+                clearTimeout(formTimer); // closed by the visitor: don't open the form
                 show.classList.remove('is-flying', 'is-revealed');
                 gift.classList.remove('is-away');
             });
