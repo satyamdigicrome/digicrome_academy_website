@@ -505,10 +505,9 @@
                         <div class="cyber-badge">
                             <i class="fa-solid fa-lock"></i> Next-Gen AI Security Program
                         </div>
-                        <h1 class="visually-hidden">Best AI Cybersecurity Course</h1>
                         <h2 class="cyber-title">
-                            Cyber Security:
-                            <br><span class="cyber-accent">Security of AI</span>
+                            AI Cybersecurity
+                            <br><span class="cyber-accent">Course Training Online</span>
                         </h2>
 
                         <div class="cyber-point">
