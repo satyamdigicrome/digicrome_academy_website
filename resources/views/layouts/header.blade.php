@@ -12,7 +12,7 @@
                 <div class="header-top-right">
                     <div class="text-white text-right">
                         @include('components.festive-header-greeting')
-                        Quick Enquiry - <span class="fw-bolder">0120-453-8125</span>
+                        Quick Enquiry - <a href="tel:01204538125" class="text-white fw-bolder">0120-453-8125</a>
                     </div>
 
                 </div>
@@ -24,37 +24,30 @@
     <div class="position-relative w-100 d-flex align-items-center justify-content-between overflow-hidden cursor-pointer new-holi-offer"
         style="background:#FFEDFA; height:55px;cursor:pointer;">
         <div class="d-none d-md-flex position-relative">
-            <img src="{{ asset('assets/images/splash.webp') }}"
-                class="position-relative"
+            <img src="{{ asset('assets/images/splash.webp') }}" class="position-relative"
                 style="width:311px; height:272px; top:-95px; left:-60px;" alt="bg">
-            <img src="{{ asset('assets/images/splash.webp') }}"
-                class="position-relative"
+            <img src="{{ asset('assets/images/splash.webp') }}" class="position-relative"
                 style="width:311px; height:272px; top:90px; left:-220px;" alt="bg">
         </div>
         <div class="mx-auto text-center px-3">
-            <p class="fw-semibold d-none d-md-block mb-0 text-nowrap"
-                style="font-size:18px;
+            <p class="fw-semibold d-none d-md-block mb-0 text-nowrap" style="font-size:18px;
                        background: linear-gradient(90deg,#FC4517 0%,#BA22D9 34%,#EF4080 100%);
                        -webkit-background-clip:text;
                        -webkit-text-fill-color:transparent;">
                 Flat 40% Discount on all Programs. Grab Now!
             </p>
-            <p class="fw-semibold d-md-none mb-0 text-nowrap"
-                style="background: linear-gradient(90deg,#FC4517 0%,#BA22D9 34%,#EF4080 100%);
+            <p class="fw-semibold d-md-none mb-0 text-nowrap" style="background: linear-gradient(90deg,#FC4517 0%,#BA22D9 34%,#EF4080 100%);
                        -webkit-background-clip:text;
                        -webkit-text-fill-color:transparent;">
                 40% OFF on All Programs. Grab Now!
             </p>
         </div>
         <div class="d-none d-md-flex position-relative">
-            <img src="{{ asset('assets/images/splash.webp') }}"
-                class="position-relative"
+            <img src="{{ asset('assets/images/splash.webp') }}" class="position-relative"
                 style="width:311px; height:272px; top:100px; right:90px; transform:rotate(-210deg) scaleX(-1);"
                 alt="bg">
-            <img src="{{ asset('assets/images/splash.webp') }}"
-                class="position-relative"
-                style="width:311px; height:272px; top:-70px; right:20px; transform:rotate(-40deg) scaleX(-1);"
-                alt="bg">
+            <img src="{{ asset('assets/images/splash.webp') }}" class="position-relative"
+                style="width:311px; height:272px; top:-70px; right:20px; transform:rotate(-40deg) scaleX(-1);" alt="bg">
         </div>
     </div>
 </div> --}}
@@ -65,9 +58,8 @@
         <div class="row header-wrap align-items-center">
             <div class="col-lg-2">
                 <div class="header-logo">
-                    <a class="active_logo" href="/"><img loading="lazy"
-                            src="{{ asset('assets/images/logo.webp') }}" width="150" height="50"
-                            alt="logo"></a>
+                    <a class="active_logo" href="/"><img loading="lazy" src="{{ asset('assets/images/logo.webp') }}"
+                            width="150" height="50" alt="logo"></a>
                     <a class="logo_two" href="/"><img class="footer-logo11" loading="lazy"
                             src="{{ asset('assets/images/logonew.webp') }}" alt="logo"></a>
                 </div>
@@ -75,83 +67,92 @@
             <div class="col-lg-8">
                 <div class="header-menu">
                     <ul class="nav_scroll">
-                    <li class="menu-item-has-children">
-                        <a href="#"
-                            style="background:#1c1647; border:2px solid #fff; border-radius:8px; padding:3px 7px; color:#fff; display:flex; align-items:center; gap:5px;">
-                            <i class="bi bi-journal-bookmark-fill text-light"></i>
-                            Programs
-                            <i class="bi bi-chevron-down text-light"></i>
-                        </a>
-                    <ul class="sub_menu mega-menu">
+                        <li class="menu-item-has-children">
+                            <a href="#"
+                                style="background:#1c1647; border:2px solid #fff; border-radius:8px; padding:3px 7px; color:#fff; display:flex; align-items:center; gap:5px;">
+                                <i class="bi bi-journal-bookmark-fill text-light"></i>
+                                Programs
+                                <i class="bi bi-chevron-down text-light"></i>
+                            </a>
+                            <ul class="sub_menu mega-menu">
+                                <li>
+                                    @php
+                                        [$header_cyber_courses, $header_ds_courses] = $header_courses->partition(
+                                            fn($c) => \Illuminate\Support\Str::contains(strtolower($c->name . ' ' . $c->slug), ['security', 'cyber'])
+                                        );
+                                    @endphp
+                                    <div class="mega-columns">
+                                        <div class="mega-col">
+                                            <a href="{{ route('course.category', 'data-science-course') }}"
+                                                class="mega-col-title">Data Science and AI</a>
+                                            @foreach ($header_ds_courses as $course)
+                                                <a href="{{ route('course_details', $course->slug) }}" class="mega-link"
+                                                    aria-label="{{ $course->aria_label ?? $course->name }}">
+                                                    <div class="mega-link-name">{{ $course->name }}</div>
+                                                    <div class="mega-link-sub">
+                                                        {{ $course->course_duration ?? 'For working professionals' }}</div>
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                        <div class="mega-col">
+                                            <a href="{{ route('course_details', 'ai-security-online-training') }}"
+                                                class="mega-col-title">Cyber Security</a>
+                                            @foreach ($header_cyber_courses as $course)
+                                                <a href="{{ route('course_details', $course->slug) }}" class="mega-link"
+                                                    aria-label="{{ $course->aria_label ?? $course->name }}">
+                                                    <div class="mega-link-name">{{ $course->name }}</div>
+                                                    <div class="mega-link-sub">
+                                                        {{ $course->course_duration ?? 'For working professionals' }}</div>
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        {{-- <li><a href="/">Home</a> --}}
+                        </li>
+                        <li><a href="{{ route('about') }}">About Us</a></li>
+                        <li><a href="{{ route('success_stories') }}">Career Outcomes</a></li>
+                        <li><a href="{{ route('blog') }}">Blog </a></li>
+                        <li><a href="{{ route('payments') }}">Payments </a></li>
+                        <li><a href="{{ route('contact') }}">Contact</a></li>
+                        <li><a href="#">More<i class="bi bi-chevron-down"></i></a>
+                            <ul class="sub_menu">
+                                {{-- <li><a href="{{ route('who_we_are') }}">Who we are</a></li> --}}
+                                <li class="menu-color-blue"><a href="{{ route('corporate_services') }}">Corporate
+                                        Services </a></li>
+                                <li class="menu-color-red"><a href="{{ route('refer_and_earn') }}">Refer & Earn</a></li>
+                                <li class="menu-color-yellow"><a href="{{ route('career') }}">Career</a></li>
+                                <li class="menu-color-green"><a href="{{ route('media_presence') }}">Media Presence</a>
+                                </li>
+                            </ul>
+                        </li>
                         <li>
-                            @php
-                                [$header_cyber_courses, $header_ds_courses] = $header_courses->partition(
-                                    fn ($c) => \Illuminate\Support\Str::contains(strtolower($c->name . ' ' . $c->slug), ['security', 'cyber'])
-                                );
-                                @endphp
-                            <div class="mega-columns">
-                                <div class="mega-col">
-                                    <a href="{{ route('course.category', 'data-science-course') }}" class="mega-col-title">Data Science and AI</a>
-                                    @foreach ($header_ds_courses as $course)
-                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link" aria-label="{{ $course->aria_label ?? $course->name }}">
-                                            <div class="mega-link-name">{{ $course->name }}</div>
-                                            <div class="mega-link-sub">{{ $course->course_duration ?? 'For working professionals' }}</div>
-                                        </a>
-                                    @endforeach
-                                </div>
-                                <div class="mega-col">
-                                    <a href="{{ route('course_details', 'ai-security-online-training') }}" class="mega-col-title">Cyber Security</a>
-                                    @foreach ($header_cyber_courses as $course)
-                                        <a href="{{ route('course_details', $course->slug) }}" class="mega-link" aria-label="{{ $course->aria_label ?? $course->name }}">
-                                            <div class="mega-link-name">{{ $course->name }}</div>
-                                            <div class="mega-link-sub">{{ $course->course_duration ?? 'For working professionals' }}</div>
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
+                            <div class="header-src-btn">
+                                <div class="search-box-btn search-box-outer"><i
+                                        class="fa-solid fa-magnifying-glass"></i></div>
+                            </div>&nbsp;&nbsp;
                         </li>
                     </ul>
-                </li>
-                {{-- <li><a href="/">Home</a> --}}
-                </li>
-                <li><a href="{{ route('about') }}">About Us</a></li>
-                <li><a href="{{ route('success_stories') }}">Career Outcomes</a></li>
-                <li><a href="{{ route('blog') }}">Blog </a></li>
-                <li><a href="{{ route('payments') }}">Payments </a></li>
-                <li><a href="{{ route('contact') }}">Contact</a></li>
-                <li><a href="#">More<i class="bi bi-chevron-down"></i></a>
-                    <ul class="sub_menu">
-                        {{-- <li><a href="{{ route('who_we_are') }}">Who we are</a></li> --}}
-                        <li class="menu-color-blue"><a href="{{ route('corporate_services') }}">Corporate Services </a></li>
-                        <li class="menu-color-red"><a href="{{ route('refer_and_earn') }}">Refer & Earn</a></li>
-                        <li class="menu-color-yellow"><a href="{{ route('career') }}">Career</a></li>
-                        <li class="menu-color-green"><a href="{{ route('media_presence') }}">Media Presence</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <div class="header-src-btn">
-                        <div class="search-box-btn search-box-outer"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    </div>&nbsp;&nbsp;
-                </li>
-                </ul>
+                </div>
             </div>
-        </div>
-        <div class="col-lg-2">
-            <div class="header-right-wrapper">
-                <div class="header-sidebar">
-                    <div class="header-btn">
-                        <a href="javascript:void(0);"
-                            onclick="{{ Route::is('course_details') ? 'openModal(\'applyNowPopup\')' : 'openModal()' }}"
-                            style="display: inline-block;border: 2px solid #fff;color: #fff;background-color: #1c1647;padding: 8px 20px;font-size: 14px;white-space: nowrap;min-width: 120px;text-align: center;">
-                            ENROLL NOW
-                        </a>
+            <div class="col-lg-2">
+                <div class="header-right-wrapper">
+                    <div class="header-sidebar">
+                        <div class="header-btn">
+                            <a href="javascript:void(0);"
+                                onclick="{{ Route::is('course_details') ? 'openModal(\'applyNowPopup\')' : 'openModal()' }}"
+                                style="display: inline-block;border: 2px solid #fff;background-color: #1c1647;padding: 8px 20px;font-size: 14px;white-space: nowrap;min-width: 120px;text-align: center;">
+                                ENROLL NOW
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
+        </div>
     </div>
-</div>
 </div>
 
 <div class="mobile-menu-area sticky d-sm-block d-md-block d-lg-none">
@@ -160,7 +161,8 @@
         <div class="row align-items-center py-1">
             <!-- Left side: Contact Number -->
             <div class="col-6 text-start">
-                <span class="text-white fw-bold small"><i class="fas fa-phone"></i>&nbsp;0120-453-8125</span>
+                <a href="tel:01204538125" class="text-white fw-bold small"><i
+                        class="fas fa-phone"></i>&nbsp;0120-453-8125</a>
             </div>
 
             <!-- Right side: "Get Started" Button -->
@@ -180,8 +182,7 @@
     <div class="mobile-menu">
         <nav class="header-menu">
             <div class="mobile-logo" style="z-index: -9;">
-                <img class="footer-logo11" loading="lazy" src="{{ asset('assets/images/logonew.webp') }}"
-                    alt="logo">
+                <img class="footer-logo11" loading="lazy" src="{{ asset('assets/images/logonew.webp') }}" alt="logo">
             </div>
             <ul class="nav_scroll">
                 <li><a href="/">Home</a></li>
@@ -233,8 +234,7 @@
     <button class="close-search style-two"><i style="color: #fff" class="fas fa-times"></i></button>
     <form method="GET" action="#">
         <div class="form-group position-relative">
-            <input id="search1" type="search" name="search-field" placeholder="Search courses..."
-                autocomplete="off">
+            <input id="search1" type="search" name="search-field" placeholder="Search courses..." autocomplete="off">
 
         </div>
         <div id="search-results" class="bg-white border rounded shadow p-2 position-absolute w-100"

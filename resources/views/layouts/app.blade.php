@@ -157,7 +157,7 @@
                 <span onclick="closeModal()" style="font-size:22px; cursor:pointer; color:#fff;">&times;</span>
             </div>
             <p style="font-size:14px; color:#fff; margin-bottom:15px;">Need help? Call us at
-                <strong>01204538104</strong><br>or fill the form below.
+                <strong>01204538125</strong><br>or fill the form below.
             </p>
             <form id="professionalForm" method="post" action="{{ route('website.lead') }}"
                 style="width:100%; margin:0;">
@@ -203,7 +203,7 @@
                 </div>
                 <p style="font-size:14px; color:#fff; margin-bottom:15px;">Filled this form below</strong><br>Need help?
                     Call us at
-                    <strong>01204538104
+                    <strong>01204538125</strong>
                 </p>
                 <form id="placementprofessionalForm" method="post" action="{{ route('website.lead') }}"
                     style="width:100%; margin:0;">

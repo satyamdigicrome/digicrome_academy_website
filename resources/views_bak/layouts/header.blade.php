@@ -188,7 +188,7 @@
         <div class="row align-items-center py-1">
             <!-- Left side: Contact Number -->
             <div class="col-6 text-start">
-                <span class="text-white fw-bold small">01204538104</span>
+                <span class="text-white fw-bold small">01204538125</span>
             </div>
 
             <!-- Right side: "Get Started" Button -->
@@ -326,7 +326,7 @@
     <a href="https://wa.me/916299611702" target="_blank" class="btn btn-whatsapp">
         <i class="fab fa-whatsapp"></i> Say Hi on WhatsApp
     </a>
-    <a href="tel:+01204538104" class="btn btn-callback">
+    <a href="tel:+01204538125" class="btn btn-callback">
         <i class="fas fa-phone-alt"></i> Call to Response
     </a>
 
