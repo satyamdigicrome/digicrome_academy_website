@@ -356,7 +356,7 @@ Route::post('/submit-referral', [ReferController::class, 'submit'])->name('refer
 Route::post('/vacancy/apply', [CareerController::class, 'apply'])->name('vacancy.apply');
 Route::get('/investment-banking-course', [LandingPageController::class, 'index'])->name('landing.ib');
 Route::get('/data-science', [LandingControler::class, 'data_science'])->name('data_science');
-Route::get('/book-free-counselling', [CounsellingLandingController::class, 'show'])->name('landing.counselling');
+Route::get('/talk-to-career-expert', [CounsellingLandingController::class, 'show'])->name('landing.counselling');
 Route::middleware('throttle:10,1')
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
     ->post('/book-free-counselling', [CounsellingLandingController::class, 'storeLead'])

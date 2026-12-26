@@ -43,12 +43,6 @@ class CounsellingLandingController extends Controller
             'months' => 6,
             'details' => ['Live online classes', 'Analytics and Gen AI tools'],
         ],
-        'ai_tools' => [
-            'name' => 'AI Tools Mastery Program',
-            'duration' => '45 days',
-            'months' => 1.5,
-            'details' => ['Beginner friendly', 'Certificate of completion'],
-        ],
         'cyber' => [
             'name' => 'AI-Specialized Cybersecurity Program',
             'duration' => '9 months',
