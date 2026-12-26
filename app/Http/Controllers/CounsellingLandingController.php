@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Logo;
 use App\Services\LeadSheetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -40,21 +42,22 @@ class CounsellingLandingController extends Controller
     ];
 
     /** Extra choice in the form that is not a program. */
-    private const NOT_SURE = ['not_sure' => 'Not sure yet, help me choose'];
-
     public function show()
     {
+        $companyLogos = Logo::where('type', 'gallery')->get(['id', 'image', 'name']);
+
         return view('landing.counselling', [
             'programs' => self::COURSES,
             'courseOptions' => $this->courseOptions(),
             'phone' => self::PHONE,
+            'companyLogos' => $companyLogos,
         ]);
     }
 
     /** @return array<string, string> form value => text shown in the form and saved in the sheet */
     private function courseOptions(): array
     {
-        return array_map(fn (array $course) => $course['name'], self::COURSES) + self::NOT_SURE;
+        return array_map(fn (array $course) => $course['name'], self::COURSES);
     }
 
     public function storeLead(Request $request, LeadSheetService $sheet): JsonResponse

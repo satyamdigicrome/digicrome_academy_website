@@ -58,8 +58,8 @@
             <div class="wrap">
                 <div><b>450+</b><span>Hiring partners</span></div>
                 <div><b>20,000+</b><span>Career transitions</span></div>
-                <div><b>Live</b><span>Classes with mentors</span></div>
-                <div><b>Free</b><span>Counselling call</span></div>
+                <div><b>Live</b><span>Online Classes</span></div>
+                <div><b>Call</b><span>With Expert Advisor</span></div>
             </div>
         </div>
 
@@ -92,38 +92,7 @@
             </div>
         </section>
 
-        <section style="background:var(--bg)">
-            <div class="wrap">
-                <h2 class="t">Where our learners work now</h2>
-                <p class="sub">Stories shared by Digicrome learners.</p>
-                <div class="stories">
-                    <div class="story">
-                        <div class="who">
-                            <div class="av" aria-hidden="true">RM</div>
-                            <div><b>Rohit Mudgal</b><small>Data Analyst, Competent Solutions Pvt Ltd.</small></div>
-                        </div>
-                        <p>Digicrome's guidance and real-world experience made my learning job-ready, and I was
-                            selected as a Data Analyst.</p>
-                    </div>
-                    <div class="story">
-                        <div class="who">
-                            <div class="av" aria-hidden="true">DB</div>
-                            <div><b>Dev Batra</b><small>Executive Analyst, Credent Connect/Care</small></div>
-                        </div>
-                        <p>The continuous encouragement and industry-oriented training helped me get selected as an
-                            Executive Analyst.</p>
-                    </div>
-                    <div class="story">
-                        <div class="who">
-                            <div class="av" aria-hidden="true">S</div>
-                            <div><b>Shivam</b><small>ML Engineer</small></div>
-                        </div>
-                        <p>The trainers explained every concept simply and clearly, and the training boosted my
-                            confidence in programming.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('components.trusted-companies', ['companyLogos' => $companyLogos])
 
         <section class="final">
             <div class="wrap">
