@@ -44,7 +44,7 @@ class CounsellingLandingController extends Controller
     /** Extra choice in the form that is not a program. */
     public function show()
     {
-        $companyLogos = Logo::where('type', 'gallery')->get(['id', 'image', 'name']);
+        $companyLogos = Logo::where('type', 'companies')->get(['id', 'image', 'name']);
 
         return view('landing.counselling', [
             'programs' => self::COURSES,
