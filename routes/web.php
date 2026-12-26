@@ -9,6 +9,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\LandingControler;
+use App\Http\Controllers\CounsellingLandingController;
 use App\Http\Controllers\CorporateServicesController;
 use App\Http\Controllers\PaymentsController;
 use App\Http\Controllers\CareerController;
@@ -355,6 +356,11 @@ Route::post('/submit-referral', [ReferController::class, 'submit'])->name('refer
 Route::post('/vacancy/apply', [CareerController::class, 'apply'])->name('vacancy.apply');
 Route::get('/investment-banking-course', [LandingPageController::class, 'index'])->name('landing.ib');
 Route::get('/data-science', [LandingControler::class, 'data_science'])->name('data_science');
+Route::get('/book-free-counselling', [CounsellingLandingController::class, 'show'])->name('landing.counselling');
+Route::middleware('throttle:10,1')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
+    ->post('/book-free-counselling', [CounsellingLandingController::class, 'storeLead'])
+    ->name('landing.counselling.lead');
 
 
 

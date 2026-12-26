@@ -42,6 +42,13 @@ return [
         'timeout' => (int) env('LEAD_INTEGRATION_TIMEOUT', 10),
     ],
 
+    // Google Sheet for the /book-free-counselling page. See docs/counselling-lead-sheet.
+    'lead_sheet' => [
+        'url' => env('LEAD_SHEET_URL'),
+        'secret' => env('LEAD_SHEET_SECRET'),
+        'timeout' => (int) env('LEAD_SHEET_TIMEOUT', 20),
+    ],
+
     'lead_email' => [
         'mailer' => env('LEAD_MAIL_MAILER', 'support_smtp'),
         'from_address' => env('LEAD_MAIL_FROM_ADDRESS', 'support@digicrome.com'),
