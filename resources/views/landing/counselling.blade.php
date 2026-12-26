@@ -1,9 +1,9 @@
 {{--
-    Standalone counselling landing page: /book-free-counselling
+Standalone counselling landing page: /book-free-counselling
 
-    It does not use layouts.app on purpose. That layout adds the site menu, footer
-    and popups, and nothing on this page may lead away except Terms and Privacy.
-    Every button with data-open-form opens the popup form on this same page.
+It does not use layouts.app on purpose. That layout adds the site menu, footer
+and popups, and nothing on this page may lead away except Terms and Privacy.
+Every button with data-open-form opens the popup form on this same page.
 --}}
 @php
     $css = 'assets/css/landing-counselling.css';
@@ -57,16 +57,27 @@
                         <img src="{{ asset('assets/images/landing-counselling/microsoft-white.webp') }}" width="392"
                             height="84" alt="Microsoft">
                     </p>
-                    <h1>Which program fits your career?</h1>
-                    <p class="hero-lead">Talk to our counsellor and choose the right course in Data Science, AI or Cyber
-                        Security.</p>
+                    <h1>Which Program Fits your Career?</h1>
+                    <p class="hero-lead">Confused About Which Career Path to Choose? Let Our Experts Guide You!</p>
                     <ul class="ticks">
-                        <li>Live online classes</li>
-                        <li>Career support</li>
-                        <li>Programs from 45 days to 11 months</li>
-                        <li>Weekend, morning or evening batches on selected programs</li>
+                        <li>Personalized Career Guidance</li>
+                        <li>Expert Course Recommendations</li>
+                        <li>Industry-Oriented Learning Paths</li>
+                        <li>Placement & Career Guidance</li>
+                        <li>No Registration Fee for Counselling</li>
                     </ul>
-                    <p class="hero-call">Prefer to talk now? Call <strong>{{ $phone }}</strong></p>
+                    <div class="hero-offer"
+                        style="margin-top: 24px; padding: 18px 20px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 14px; background: rgba(255, 255, 255, .12); box-shadow: 0 12px 30px rgba(0, 0, 0, .18);">
+                        <p style="margin: 0 0 14px; line-height: 1.25;">
+                            <span style="display: block; font-size: 24px; font-weight: 800; color: #fff;">Year End Offer
+                                2026</span>
+                            <span
+                                style="display: block; margin-top: 5px; font-size: 16px; font-weight: 700; color: #ffd64a;">Limited
+                                seats available</span>
+                        </p>
+                        <button type="button" class="btn" data-open-form data-cta="Book free counselling">Book Free
+                            Counselling</button>
+                    </div>
                 </div>
 
                 <div class="panel" id="hero-form">
@@ -81,35 +92,40 @@
             </div>
         </section>
 
-        {{-- Programs --}}
-        <section class="sec">
-            <div class="wrap">
-                <div class="sec-head">
-                    <h2>Our programs</h2>
-                    <p>Six programs, from 45 days to 11 months. Compare the length and pick what suits you.</p>
+        {{-- Success stories --}}
+        @if ($studentStories->isNotEmpty())
+            <section class="sec" data-slider aria-label="Success stories">
+                <div class="wrap">
+                    <div class="sec-head sec-head-row">
+                        <div>
+                            <h2>Success stories</h2>
+                            <p>Where our learners work now, in their own words.</p>
+                        </div>
+                        @include('landing.partials.counselling-arrows')
+                    </div>
+                    <div class="track track-stories" data-track tabindex="0" role="group"
+                        aria-label="Success stories, scroll sideways">
+                        @foreach ($studentStories as $story)
+                            <article class="story">
+                                <div class="story-who">
+                                    <span class="avatar avatar-big">{{ $initials($story->studentname) }}@if ($story->image)
+                                        <img src="{{ asset('storage/' . $story->image) }}" alt="" loading="lazy"
+                                            onerror="this.remove()">
+                                    @endif
+                                    </span>
+                                    <strong>{{ $story->studentname }}</strong>
+                                    <span class="story-role">{{ $story->position }}</span>
+                                    <span class="story-at">{{ $story->companyname }}</span>
+                                </div>
+                                <p class="story-text">
+                                    {{ trim(html_entity_decode(strip_tags((string) $story->stoire), ENT_QUOTES | ENT_HTML5)) }}
+                                </p>
+                            </article>
+                        @endforeach
+                    </div>
                 </div>
-                <div class="programs">
-                    @foreach ($courses as $key => $course)
-                        <article class="program">
-                            <p class="program-time">{{ $course['duration'] }}</p>
-                            <div class="program-bar" aria-hidden="true">
-                                <i style="width: {{ round(($course['months'] / 12) * 100, 1) }}%"></i>
-                            </div>
-                            <h3>{{ $course['name'] }}</h3>
-                            <ul>
-                                @foreach ($course['details'] as $detail)
-                                    <li>{{ $detail }}</li>
-                                @endforeach
-                            </ul>
-                            <button type="button" class="btn btn-line" data-open-form data-course="{{ $key }}"
-                                data-cta="Program card" aria-label="Enquire now: {{ $course['name'] }}">Enquire
-                                now</button>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
+            </section>
+        @endif
         {{-- How it works --}}
         <section class="sec sec-tight">
             <div class="wrap">
@@ -127,7 +143,7 @@
         </section>
 
         {{-- LinkedIn reviews. The posts are LinkedIn embeds, so they are locked with "sandbox"
-             (its links cannot open a tab or leave the page) and open larger in a popup here. --}}
+        (its links cannot open a tab or leave the page) and open larger in a popup here. --}}
         @if ($feedbacks->isNotEmpty())
             <section class="sec sec-navy" data-slider aria-label="Student posts on LinkedIn">
                 <div class="wrap">
@@ -181,17 +197,17 @@
                                 <div class="review-top">
                                     <span class="stars" role="img" aria-label="{{ $testimonial->rating }} out of 5 stars"
                                         style="--rating: {{ (float) $testimonial->rating }}"></span>
-                                    <img src="{{ asset('assets/images/see_what/google_home.svg') }}" width="22"
-                                        height="22" loading="lazy" alt="Google review">
+                                    <img src="{{ asset('assets/images/see_what/google_home.svg') }}" width="22" height="22"
+                                        loading="lazy" alt="Google review">
                                 </div>
                                 <p class="review-text" data-clamp>{{ $testimonial->review }}</p>
                                 <button type="button" class="more" data-more aria-expanded="false" hidden>Read
                                     more</button>
                                 <div class="person">
                                     <span class="avatar">{{ $initials($testimonial->name) }}@if ($testimonial->image)
-                                            <img src="{{ asset('storage/' . $testimonial->image) }}" alt=""
-                                                loading="lazy" onerror="this.remove()">
-                                        @endif
+                                        <img src="{{ asset('storage/' . $testimonial->image) }}" alt="" loading="lazy"
+                                            onerror="this.remove()">
+                                    @endif
                                     </span>
                                     <div>
                                         <strong>{{ $testimonial->name }}</strong>
@@ -209,40 +225,6 @@
             </section>
         @endif
 
-        {{-- Success stories --}}
-        @if ($studentStories->isNotEmpty())
-            <section class="sec" data-slider aria-label="Success stories">
-                <div class="wrap">
-                    <div class="sec-head sec-head-row">
-                        <div>
-                            <h2>Success stories</h2>
-                            <p>Where our learners work now, in their own words.</p>
-                        </div>
-                        @include('landing.partials.counselling-arrows')
-                    </div>
-                    <div class="track track-stories" data-track tabindex="0" role="group"
-                        aria-label="Success stories, scroll sideways">
-                        @foreach ($studentStories as $story)
-                            <article class="story">
-                                <div class="story-who">
-                                    <span class="avatar avatar-big">{{ $initials($story->studentname) }}@if ($story->image)
-                                            <img src="{{ asset('storage/' . $story->image) }}" alt=""
-                                                loading="lazy" onerror="this.remove()">
-                                        @endif
-                                    </span>
-                                    <strong>{{ $story->studentname }}</strong>
-                                    <span class="story-role">{{ $story->position }}</span>
-                                    <span class="story-at">{{ $story->companyname }}</span>
-                                </div>
-                                <p class="story-text">
-                                    {{ trim(html_entity_decode(strip_tags((string) $story->stoire), ENT_QUOTES | ENT_HTML5)) }}
-                                </p>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-        @endif
 
         {{-- Closing call to action --}}
         <section class="close">
@@ -271,7 +253,9 @@
     <dialog class="pop" id="lead-popup" aria-labelledby="lead-popup-title">
         <div class="pop-card panel">
             <button type="button" class="pop-x" data-close aria-label="Close">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
             </button>
             <h2 id="lead-popup-title">Book free counselling</h2>
             <p class="panel-sub">Fill in your details and our counsellor will call you.</p>
@@ -287,7 +271,9 @@
     <dialog class="pop pop-post" id="post-popup" aria-label="LinkedIn post">
         <div class="pop-card">
             <button type="button" class="pop-x" data-close aria-label="Close">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
             </button>
             <div class="pop-post-view" data-post-view></div>
             <div class="pop-post-foot">
