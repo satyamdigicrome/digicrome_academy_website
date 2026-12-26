@@ -101,7 +101,7 @@
                 <div class="row">
                     <button type="button" class="btn" data-open-form data-cta="Closing banner">Book free
                         counselling</button>
-                    <a class="btn o" href="tel:+01204538125">Call {{ $phone }}</a>
+                    <a class="btn o" href="tel:01204538125">Call {{ $phone }}</a>
                 </div>
             </div>
         </section>
@@ -120,7 +120,7 @@
 
     {{-- Fixed bar on phones --}}
     <div class="bar">
-        <a class="btn c" href="tel:+01204538125">Call us</a>
+        <a class="btn c" href="tel:01204538125">Call us</a>
         <button type="button" class="btn" data-open-form data-cta="Bottom bar">Book free counselling</button>
     </div>
 
