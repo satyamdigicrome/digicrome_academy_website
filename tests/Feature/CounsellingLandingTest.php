@@ -10,6 +10,8 @@ use Tests\TestCase;
 /** Does not write to the database, and all Google calls are faked. */
 class CounsellingLandingTest extends TestCase
 {
+    private const PAGE = '/talk-to-career-expert';
+
     private const URL = '/book-free-counselling';
 
     protected function setUp(): void
@@ -38,13 +40,13 @@ class CounsellingLandingTest extends TestCase
         ], $changes);
     }
 
-    public function test_page_only_links_to_terms_and_privacy(): void
+    public function test_page_only_links_to_terms_privacy_phone_and_email(): void
     {
-        $html = $this->get(self::URL)->assertOk()->getContent();
+        $html = $this->get(self::PAGE)->assertOk()->getContent();
 
         preg_match_all('/<a\b[^>]*href="([^"]*)"/', $html, $links);
         $this->assertEqualsCanonicalizing(
-            [route('privacy-policy'), route('terms-and-conditions')],
+            [route('privacy-policy'), route('terms-and-conditions'), 'tel:+911204538125', 'mailto:info@digicrome.com'],
             array_values(array_unique($links[1]))
         );
         $this->assertStringNotContainsString('script.example.test', $html);

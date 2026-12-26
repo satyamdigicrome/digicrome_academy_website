@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LinkedinStudentsReview;
-use App\Models\StudentStory;
-use App\Models\Testimonial;
 use App\Services\LeadSheetService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,49 +14,47 @@ class CounsellingLandingController extends Controller
 
     private const PHONE = '0120-453-8125';
 
-    /** "months" only sets the length of the bar on the card. */
+    /** "short" and "length" are shown in the program list; "name" is in the form and the sheet. */
     private const COURSES = [
         'pgp_dsai' => [
             'name' => 'PG Program in Data Science and Artificial Intelligence',
-            'duration' => '11 months',
-            'months' => 11,
-            'details' => ['Live classes + 12-month live internship', '40+ tools', 'No-cost EMI available'],
+            'short' => 'PG Program in Data Science and AI',
+            'length' => '11-month online program',
         ],
         'ai_ml' => [
             'name' => 'Advanced Certification in AI and Machine Learning',
-            'duration' => '9 months',
-            'months' => 9,
-            'details' => ['Weekend live classes', 'Career support'],
+            'length' => '9-month online program',
         ],
         'daml' => [
             'name' => 'Advanced Certification in Data Analytics and ML',
-            'duration' => '6 months',
-            'months' => 6,
-            'details' => ['Weekend live classes', 'Morning or evening batch'],
+            'length' => '6-month online program',
         ],
         'da_genai' => [
             'name' => 'Data Analytics with Generative AI',
-            'duration' => '6 months',
-            'months' => 6,
-            'details' => ['Live online classes', 'Analytics and Gen AI tools'],
+            'length' => '6-month online program',
         ],
         'cyber' => [
             'name' => 'AI-Specialized Cybersecurity Program',
-            'duration' => '9 months',
-            'months' => 9,
-            'details' => ['21 modules', 'Cyber Security and the Security of AI'],
+            'length' => '9-month online program',
         ],
     ];
+
+    /** Extra choice in the form that is not a program. */
+    private const NOT_SURE = ['not_sure' => 'Not sure yet, help me choose'];
 
     public function show()
     {
         return view('landing.counselling', [
-            'courses' => self::COURSES,
+            'programs' => self::COURSES,
+            'courseOptions' => $this->courseOptions(),
             'phone' => self::PHONE,
-            'feedbacks' => LinkedinStudentsReview::whereNotNull('iframe_link')->latest()->take(6)->get(),
-            'testimonials' => Testimonial::latest()->take(12)->get(),
-            'studentStories' => StudentStory::latest()->take(12)->get(),
         ]);
+    }
+
+    /** @return array<string, string> form value => text shown in the form and saved in the sheet */
+    private function courseOptions(): array
+    {
+        return array_map(fn (array $course) => $course['name'], self::COURSES) + self::NOT_SURE;
     }
 
     public function storeLead(Request $request, LeadSheetService $sheet): JsonResponse
@@ -75,7 +70,7 @@ class CounsellingLandingController extends Controller
             'name' => 'required|string|min:2|max:100',
             'phone' => ['required', 'regex:/^[6-9][0-9]{9}$/'],
             'email' => 'required|email|max:255',
-            'course' => ['required', 'string', Rule::in(array_keys(self::COURSES))],
+            'course' => ['required', 'string', Rule::in(array_keys($this->courseOptions()))],
             'consent' => 'accepted',
             'form' => ['nullable', Rule::in(['Hero form', 'Popup form'])],
             'cta' => 'nullable|string|max:100',
@@ -97,7 +92,7 @@ class CounsellingLandingController extends Controller
             'name' => $validated['name'],
             'phone' => $validated['phone'],
             'email' => $validated['email'],
-            'course' => self::COURSES[$validated['course']]['name'],
+            'course' => $this->courseOptions()[$validated['course']],
             'form' => $validated['form'] ?? '',
             'cta' => $validated['cta'] ?? '',
             'source' => self::SOURCE,

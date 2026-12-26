@@ -1,11 +1,10 @@
-/* Counselling landing page: popup form, lead submit, LinkedIn post viewer, sliders. */
+/* Counselling landing page: popup form and lead submit. */
 (function () {
     'use strict';
 
     var params = new URLSearchParams(location.search);
     var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
     var leadPopup = document.getElementById('lead-popup');
-    var postPopup = document.getElementById('post-popup');
 
     function newId() {
         if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -143,35 +142,35 @@
             fields: f,
             reset: reset,
             isDone: function () { return !done.hidden; },
-            isBusy: function () { return busy; },
-            again: done.querySelector('[data-lead-again]')
+            isBusy: function () { return busy; }
         };
     }
 
     var heroForm = setupForm(document.querySelector('#hero-form [data-lead-form]'));
     var popupForm = setupForm(leadPopup.querySelector('[data-lead-form]'));
 
-    heroForm.again.addEventListener('click', function () {
-        heroForm.reset();
-        heroForm.fields.name.focus();
-    });
-    popupForm.again.addEventListener('click', function () { leadPopup.close(); });
-
-    // /book-free-counselling?course=cyber preselects a course, as on the example page.
+    // /talk-to-career-expert?course=cyber preselects a course, as on the example page.
     var wanted = params.get('course');
     if (wanted && Array.prototype.some.call(heroForm.fields.course.options, function (o) { return o.value === wanted; })) {
         [heroForm, popupForm].forEach(function (form) { form.fields.course.value = wanted; });
     }
 
-    /* ---------- Popups ---------- */
+    /* ---------- Popup ---------- */
+
+    var startCourse = popupForm.fields.course.value;
+    var lastProgram;
 
     document.addEventListener('click', function (event) {
         var opener = event.target.closest('[data-open-form]');
         if (opener) {
-            if (postPopup.open) postPopup.close();
             if (popupForm.isDone()) popupForm.reset();
             if (!popupForm.isBusy()) {
-                if (opener.dataset.course) popupForm.fields.course.value = opener.dataset.course;
+                // A general button must not keep the course of the last program clicked.
+                var course = popupForm.fields.course;
+                if (opener.dataset.course || course.value === lastProgram) {
+                    course.value = opener.dataset.course || startCourse;
+                    lastProgram = opener.dataset.course;
+                }
                 popupForm.fields.course.dispatchEvent(new Event('change'));
                 popupForm.fields.cta.value = opener.dataset.cta;
             }
@@ -181,78 +180,13 @@
             return;
         }
 
-        var post = event.target.closest('[data-open-post]');
-        if (post) {
-            var frame = document.createElement('iframe');
-            frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-            frame.title = 'LinkedIn post by a Digicrome learner';
-            frame.src = post.dataset.openPost;
-            var view = postPopup.querySelector('[data-post-view]');
-            view.replaceChildren(frame);
-            postPopup.showModal();
-            return;
-        }
-
         if (event.target.closest('[data-close]')) event.target.closest('dialog').close();
     });
 
     // Close on a click outside the card, but not when a text selection ends outside it.
-    [leadPopup, postPopup].forEach(function (dialog) {
-        var pressedOutside = false;
-        dialog.addEventListener('mousedown', function (event) { pressedOutside = event.target === dialog; });
-        dialog.addEventListener('click', function (event) {
-            if (pressedOutside && event.target === dialog) dialog.close();
-        });
+    var pressedOutside = false;
+    leadPopup.addEventListener('mousedown', function (event) { pressedOutside = event.target === leadPopup; });
+    leadPopup.addEventListener('click', function (event) {
+        if (pressedOutside && event.target === leadPopup) leadPopup.close();
     });
-    postPopup.addEventListener('close', function () {
-        postPopup.querySelector('[data-post-view]').replaceChildren();
-    });
-
-    /* ---------- Sliders ---------- */
-
-    document.querySelectorAll('[data-slider]').forEach(function (slider) {
-        var track = slider.querySelector('[data-track]');
-        var prev = slider.querySelector('[data-prev]');
-        var next = slider.querySelector('[data-next]');
-
-        function move(direction) {
-            var card = track.firstElementChild;
-            var step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
-            var count = Math.max(1, Math.floor(track.clientWidth / step));
-            track.scrollBy({ left: direction * count * step, behavior: 'smooth' });
-        }
-        function update() {
-            var max = track.scrollWidth - track.clientWidth;
-            prev.disabled = track.scrollLeft <= 4;
-            next.disabled = track.scrollLeft >= max - 4;
-            prev.parentNode.hidden = max <= 4;
-        }
-
-        prev.addEventListener('click', function () { move(-1); });
-        next.addEventListener('click', function () { move(1); });
-        track.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
-        update();
-    });
-
-    /* ---------- "Read more" on long reviews, opens in place ---------- */
-
-    function markLongReviews() {
-        document.querySelectorAll('[data-clamp]').forEach(function (text) {
-            var more = text.parentNode.querySelector('[data-more]');
-            if (more.getAttribute('aria-expanded') === 'true') return;
-            more.hidden = text.scrollHeight <= text.clientHeight + 2;
-        });
-    }
-    document.querySelectorAll('[data-more]').forEach(function (more) {
-        more.addEventListener('click', function () {
-            var open = more.getAttribute('aria-expanded') !== 'true';
-            more.setAttribute('aria-expanded', String(open));
-            more.textContent = open ? 'Show less' : 'Read more';
-            more.parentNode.querySelector('[data-clamp]').classList.toggle('is-open', open);
-        });
-    });
-    markLongReviews();
-    window.addEventListener('resize', markLongReviews);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markLongReviews);
 })();

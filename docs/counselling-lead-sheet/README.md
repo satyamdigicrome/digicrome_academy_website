@@ -1,6 +1,6 @@
 # Connect the counselling page to a Google Sheet
 
-Page: `/book-free-counselling`. Every form on it saves one row in your Google Sheet.
+Page: `/talk-to-career-expert`. Every form on it saves one row in your Google Sheet.
 
 You do this once. You need the Google account that should own the sheet.
 
@@ -30,7 +30,7 @@ You do this once. You need the Google account that should own the sheet.
 
 1. In `.env`, paste the URL after `LEAD_SHEET_URL=`.
 2. Run `php artisan config:clear`.
-3. Open `/book-free-counselling`, send one test lead, and check the sheet. The script creates a `Leads` tab with the column titles by itself.
+3. Open `/talk-to-career-expert`, send one test lead, and check the sheet. The script creates a `Leads` tab with the column titles by itself.
 
 On the live server, add both `LEAD_SHEET_URL` and `LEAD_SHEET_SECRET` to the live `.env` too, then run `php artisan config:clear` there.
 

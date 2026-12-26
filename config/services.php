@@ -42,7 +42,7 @@ return [
         'timeout' => (int) env('LEAD_INTEGRATION_TIMEOUT', 10),
     ],
 
-    // Google Sheet for the /book-free-counselling page. See docs/counselling-lead-sheet.
+    // Google Sheet for the /talk-to-career-expert page. See docs/counselling-lead-sheet.
     'lead_sheet' => [
         'url' => env('LEAD_SHEET_URL'),
         'secret' => env('LEAD_SHEET_SECRET'),
