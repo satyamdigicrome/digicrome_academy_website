@@ -10,5 +10,3 @@
 - [ ] Modernize maps section cards + responsive stacking
 - [x] Add subtle animations (hero fade, tab transition, card hover)
 - [x] Re-run php -l syntax check
-
-

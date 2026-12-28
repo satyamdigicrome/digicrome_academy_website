@@ -34,6 +34,10 @@
         a.home-proof-campus-tour .home-proof-note::after { content: " ↗"; color: #b86b00; font-weight: 700; }
         a.home-proof-campus-tour:hover, a.home-proof-campus-tour:focus-visible { color: inherit; background: #fff1d8; box-shadow: inset 0 0 0 2px #f29c12; }
         a.home-proof-campus-tour:focus-visible { outline: 3px solid #1a1447; outline-offset: -5px; }
+        button.home-proof-campus-tour { border: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; background: linear-gradient(135deg, #fff8ed 0%, #fff 100%); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+        button.home-proof-campus-tour .home-proof-value { color: #b86b00; }
+        button.home-proof-campus-tour:hover, button.home-proof-campus-tour:focus-visible { color: inherit; background: #fff1d8; box-shadow: inset 0 0 0 2px #f29c12; }
+        button.home-proof-campus-tour:focus-visible { outline: 3px solid #1a1447; outline-offset: -5px; }
         .home-proof-card + .home-proof-card { border-left: 1px solid #f0e8dc; }
         .home-proof-icon { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #f29c12; background: #fff8ed; font-size: 19px; }
         .home-proof-value { margin: 0; color: #17172a; font-size: 25px; line-height: 1.05; font-weight: 750; }
@@ -448,9 +452,49 @@
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">20k+</p><p class="home-proof-label">Successful Learners</p><p class="home-proof-note">Building career-ready skills</p></div></article>
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span><div><p class="home-proof-value">4.8 / 5</p><p class="home-proof-label">Learner Rating</p><p class="home-proof-note">Based on learner ratings</p></div></article>
                 <article class="home-proof-card"><span class="home-proof-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p class="home-proof-value">450+</p><p class="home-proof-label">Hiring Partners</p><p class="home-proof-note">Building skills for career growth</p></div></article>
-                <a class="home-proof-card home-proof-campus-tour" href="https://vimeo.com/1166319733" target="_blank" rel="noopener noreferrer" aria-label="Watch the Digicrome campus tour video on Vimeo"><span class="home-proof-icon"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span><div><p class="home-proof-value">Campus Tour</p><p class="home-proof-label">Explore Digicrome</p><p class="home-proof-note">Watch our campus video</p></div></a>
+                <button type="button" class="home-proof-card home-proof-campus-tour" data-bs-toggle="modal" data-bs-target="#campusTourModal" aria-label="Play the Digicrome campus tour video">
+                    <span class="home-proof-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+                    <span><span class="home-proof-value d-block">Campus Tour</span><span class="home-proof-label d-block">Explore Digicrome</span><span class="home-proof-note d-block">Watch our campus video</span></span>
+                </button>
             </div>
         </div>
+        <div class="modal fade campus-tour-modal" id="campusTourModal" tabindex="-1" aria-labelledby="campusTourModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="campusTourModalTitle">Digicrome Campus Tour</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close campus tour"></button>
+                    </div>
+                    <div class="campus-tour-player-wrap">
+                        <iframe id="campusTourPlayer" title="Digicrome campus tour" src="about:blank" data-video-src="https://player.vimeo.com/video/1166319733?autoplay=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .campus-tour-modal .modal-dialog { width: min(90vw, 420px); max-width: 420px; }
+            .campus-tour-modal .modal-content { overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; color: #fff; background: #10102b; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+            .campus-tour-modal .modal-header { position: relative; display: flex; align-items: center; justify-content: flex-start; min-height: 52px; padding: 10px 52px 10px 18px; border: 0; background: #171341; }
+            .campus-tour-modal .modal-title { max-width: 100%; margin: 0; padding-right: 4px; color: #fff; font-size: 15px; font-weight: 700; }
+            .campus-tour-modal .btn-close { position: absolute; top: 50%; right: 16px; margin: 0; transform: translateY(-50%); }
+            .campus-tour-player-wrap { width: 100%; aspect-ratio: 9 / 16; max-height: calc(100dvh - 100px); background: #05050c; }
+            .campus-tour-player-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+            @media (max-width: 575.98px) { .campus-tour-modal .modal-dialog { width: min(88vw, 390px); } }
+        </style>
+        <script>
+            (function () {
+                var modal = document.getElementById('campusTourModal');
+                var player = document.getElementById('campusTourPlayer');
+                if (!modal || !player) return;
+
+                modal.addEventListener('show.bs.modal', function () {
+                    player.src = player.getAttribute('data-video-src');
+                });
+                modal.addEventListener('hidden.bs.modal', function () {
+                    player.src = 'about:blank';
+                });
+            })();
+        </script>
     </section>
     {{-- Festive greeting + quotes. Renders nothing outside the dates in config/festive.php --}}
     {{-- @include('components.festive-greeting') --}}
@@ -888,6 +932,175 @@
             @media (max-width: 576px) {
                 .custom-modal-dialog {
                     margin: 0 10px;
+                }
+            }
+
+            /* Phone layout: stack the three parts cleanly and keep the video
+               carousel inside the viewport instead of using its desktop size. */
+            @media (max-width: 575.98px) {
+                .custom-testimonial-section .bg-image-section {
+                    background-image:
+                        linear-gradient(155deg, rgba(26, 20, 71, .96), rgba(31, 38, 91, .94)),
+                        image-set(url('{{ asset('assets/images/testimonial-bg.avif') }}') type("image/avif"),
+                            url('{{ asset('assets/images/testimonial-bg.webp') }}') type("image/webp"));
+                }
+
+                .custom-testimonial-section .container {
+                    padding-right: 16px;
+                    padding-left: 16px;
+                }
+
+                .custom-testimonial-section .row.py-5 {
+                    row-gap: 26px;
+                    margin-right: 0;
+                    margin-left: 0;
+                    padding-top: 26px !important;
+                    padding-bottom: 28px !important;
+                }
+
+                .custom-testimonial-section .row.py-5 > .col-lg-6 {
+                    order: 1 !important;
+                }
+
+                .custom-testimonial-section .row.py-5 > .col-lg-3:first-child {
+                    order: 2 !important;
+                }
+
+                .custom-testimonial-section .row.py-5 > .col-lg-3:last-child {
+                    order: 3 !important;
+                }
+
+                .custom-testimonial-section .row.py-5 > [class*="col-"] {
+                    width: 100%;
+                    padding-right: 0;
+                    padding-left: 0;
+                    margin-top: 0 !important;
+                    margin-bottom: 0 !important;
+                }
+
+                .custom-testimonial-section .section-title {
+                    margin-bottom: 4px;
+                    font-size: 22px;
+                    line-height: 1.2;
+                }
+
+                .custom-testimonial-section .section-sub {
+                    margin-bottom: 14px;
+                    font-size: 13px;
+                    line-height: 1.4;
+                    color: rgba(255, 255, 255, .82);
+                }
+
+                .custom-testimonial-section .steps-wrapper {
+                    padding-left: 27px;
+                }
+
+                .custom-testimonial-section .steps-wrapper::before {
+                    left: 10px;
+                    top: 12px;
+                    bottom: 14px;
+                    height: auto;
+                }
+
+                .custom-testimonial-section .step-item {
+                    margin-bottom: 10px;
+                }
+
+                .custom-testimonial-section .step-icon {
+                    left: -27px;
+                    width: 24px;
+                    height: 24px;
+                    font-size: 10px;
+                }
+
+                .custom-testimonial-section .step-content {
+                    padding: 10px 12px;
+                    border: 1px solid rgba(255, 255, 255, .7);
+                    border-radius: 10px;
+                    box-shadow: 0 5px 16px rgba(10, 12, 40, .14);
+                }
+
+                .custom-testimonial-section .step-content h3 {
+                    margin: 0 0 4px;
+                    color: #19183b;
+                    font-size: 14px;
+                    line-height: 1.25;
+                    font-weight: 750;
+                }
+
+                .custom-testimonial-section .step-content small {
+                    font-size: 11px;
+                    line-height: 1.45;
+                }
+
+                .custom-testimonial-section .interview-highlight {
+                    justify-content: flex-start;
+                    gap: 10px;
+                    margin: 0 0 8px;
+                }
+
+                .custom-testimonial-section .interview-highlight-get {
+                    font-size: clamp(42px, 13vw, 54px);
+                }
+
+                .custom-testimonial-section .interview-highlight-copy {
+                    gap: 3px;
+                    font-size: clamp(13px, 4vw, 16px);
+                }
+
+                .custom-testimonial-section .mySwiper {
+                    width: 100%;
+                    margin: 8px 0 0;
+                    padding: 18px 0 24px;
+                    overflow: hidden;
+                }
+
+                .custom-testimonial-section .swiper-slide {
+                    width: min(74vw, 245px);
+                    transform: scale(.96);
+                }
+
+                .custom-testimonial-section .swiper-slide-active {
+                    transform: scale(1);
+                }
+
+                .custom-testimonial-section .gif-container {
+                    width: 100%;
+                    height: auto;
+                    aspect-ratio: 9 / 14;
+                    max-height: 370px;
+                    border: 1px solid rgba(255, 255, 255, .48);
+                    border-radius: 14px;
+                    box-shadow: 0 12px 30px rgba(7, 8, 35, .28);
+                }
+
+                .custom-testimonial-section .play-btn {
+                    width: 46px;
+                    height: 46px;
+                    color: #1a1447;
+                    box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+                }
+
+                .custom-testimonial-section .beyond-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 9px;
+                }
+
+                .custom-testimonial-section .beyond-box {
+                    min-height: 76px;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 5px;
+                    padding: 10px 7px;
+                    border: 1px solid rgba(255, 255, 255, .65);
+                    border-radius: 11px;
+                    box-shadow: 0 5px 16px rgba(10, 12, 40, .13);
+                    font-size: 11px;
+                    line-height: 1.25;
+                }
+
+                .custom-testimonial-section .beyond-box i {
+                    font-size: 19px;
                 }
             }
         </style>
