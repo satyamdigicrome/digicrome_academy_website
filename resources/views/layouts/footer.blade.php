@@ -119,7 +119,7 @@
                     </div>
                     <div class="footer-desc">
                         <p>Master yourself as per the ever-increasing demand of professional in Data science and AI
-                            firms. Start your journey towards 80% salary hike, TODAY!</p>
+                            firms. Start your journey towards 120% salary hike, TODAY!</p>
                     </div>
                     <div class="footer-contact-info">
                         <div class="footer-contact-phone">
@@ -130,6 +130,13 @@
                             <span><i class="fa-classic fa-regular fa-envelope fa-fw"></i>info@digicrome.com</span>
                         </div>
                     </div>
+                    <div class="footer-contact-address footer-office-address">
+                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>First Floor, B-49, Block B, Sector 59, Noida, Uttar Pradesh 201309</span>
+                    </div>
+                    <a class="footer-directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=First%20Floor%2C%20B-49%2C%20Block%20B%2C%20Sector%2059%2C%20Noida%2C%20Uttar%20Pradesh%20201309" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+                        Get Directions
+                    </a>
                 </div>
             </div>
             <div class="col-xl-4 col-lg-3 col-md-6">
@@ -195,6 +202,55 @@
     <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;700&display=swap" rel="stylesheet"
         media="print" onload="this.media='all'">
     <style>
+        .footer-office-address {
+            margin-top: 12px;
+        }
+
+        .footer-office-address span {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            max-width: 360px;
+            color: rgba(255, 255, 255, .88);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .footer-office-address span i {
+            flex: 0 0 auto;
+            margin: 3px 0 0;
+        }
+
+        .footer-directions-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 14px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 8px;
+            color: #171341;
+            background: #f29c12;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .footer-directions-btn:hover,
+        .footer-directions-btn:focus-visible {
+            color: #171341;
+            background: #ffc34d;
+            transform: translateY(-1px);
+        }
+
+        .footer-directions-btn:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
         /* ===== Footer lead form — Coding Ninjas hero-form look ===== */
         .cnf,
         .cnf * {
