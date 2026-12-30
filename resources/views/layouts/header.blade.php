@@ -1,4 +1,13 @@
 @include('components.christmas-sale-strip')
+<style>
+    /* The mobile nav is fixed, so add a small content clearance on inner pages.
+       The homepage manages its own banner-to-header spacing. */
+    @media (max-width: 767.98px) {
+        body.site-inner-shell {
+            padding-top: 26px !important;
+        }
+    }
+</style>
 <div class="header-top-area">
     <div class="container-fluid">
         <div class="row header-top">

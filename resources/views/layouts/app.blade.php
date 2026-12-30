@@ -6,7 +6,7 @@
     @stack('styles')
 </head>
 
-<body class="{{ (\App\Support\FestiveSeason::decor()['key'] ?? null) === 'christmas' ? 'fest-christmas' : '' }}">
+<body class="{{ (\App\Support\FestiveSeason::decor()['key'] ?? null) === 'christmas' ? 'fest-christmas ' : '' }}{{ request()->is('/') || request()->is('home-2') ? 'site-home-shell' : 'site-inner-shell' }}">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLXJ6MV" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
     {{-- <style>
