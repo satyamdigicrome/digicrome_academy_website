@@ -4,7 +4,7 @@
        The homepage manages its own banner-to-header spacing. */
     @media (max-width: 767.98px) {
         body.site-inner-shell {
-            padding-top: 26px !important;
+            padding-top: 100px !important;
         }
     }
 </style>
@@ -205,7 +205,7 @@
                         </li>
                         <li>
                             <a href="{{ route('course_details', 'ai-security-online-training') }}">
-                                Cyber Security: Security of AI
+                                AI CyberSecurity Course Training Online
                             </a>
                         </li>
                         <li>
