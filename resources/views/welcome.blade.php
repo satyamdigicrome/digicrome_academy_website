@@ -395,9 +395,8 @@
             <div class="row align-items-center flex-column-reverse flex-lg-row">
                 <div class="col-lg-6">
                     <div class="hero_content">
-                        <h5><i class="bi bi-check2"></i>Enhance Your future skills with just a click</h5>
-                        <h1 class="text-capitalize">Career-Ready Online<br>
-                            Programs in Tech, Data & Business</h1>
+                        <h5><i class="bi bi-check2"></i><strong>One Click. </strong>Endless Career Possibilities</h5>
+                        <h1 class="text-capitalize">india's leading institute for <span style="background: linear-gradient(135deg, #FFC76B 0%, #F8A428 50%, #C96B00 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">next-gen</span> technology</h1>
                         @if ($userCountry === 'India')
                             <div style="text-align: left; margin: 10px 0; width: 60%;">
                                 <div
@@ -409,8 +408,7 @@
                                 </div>
                             </div>
                         @endif
-                        <p>Master the <strong>most sought-after skills</strong> for today's and tomorrow's job market, and
-                            position yourself as the top choice for employers in your industry.</p>
+                        <p>Industry-focused courses in Data Science, AI, ML & Cybersecurity to build skills and advance your tech career.</p>
                         <div class="hero-button d-flex flex-wrap" style="row-gap: 14px;">
                             <div class="hero-download-actions">
                             <div class="hero-btn">
@@ -1316,7 +1314,16 @@
         </div>
     </section> --}}
     @if ($userCountry === 'India')
-        <div class="brand-area style-one">
+        <style>
+            /* One logo shows per slide on phones, so cap its size and centre it. */
+            @media (max-width: 767.98px) {
+                .brand-area.style-one.association-area { padding: 44px 0; }
+                .association-area .brand-list { margin-top: 20px; }
+                .association-area .brand-thumb { display: flex; align-items: center; justify-content: center; height: 180px; }
+                .association-area .brand-thumb img { width: 180px !important; max-width: 100%; height: 180px; object-fit: contain; }
+            }
+        </style>
+        <div class="brand-area style-one association-area">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-5">
