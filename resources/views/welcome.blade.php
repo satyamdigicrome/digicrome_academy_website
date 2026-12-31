@@ -43,6 +43,18 @@
         .home-proof-value { margin: 0; color: #17172a; font-size: 25px; line-height: 1.05; font-weight: 750; }
         .home-proof-label { margin: 5px 0 0; color: #303044; font-size: 14px; line-height: 1.25; font-weight: 600; }
         .home-proof-note { margin: 3px 0 0; color: #747488; font-size: 12px; line-height: 1.3; }
+        /* Hero download buttons */
+        section.hero_area.style-one.home-hero-compact .hero-download-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn { margin: 0; }
+        section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+        section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn a::before { border-radius: 10px; }
+        section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn a i { display: inline-block !important; margin: 0; font-size: 14px; }
+        @media (max-width: 575.98px) {
+            /* Equal halves; they stack by themselves if a screen is too narrow. */
+            section.hero_area.style-one.home-hero-compact .hero-download-actions { width: 100%; gap: 8px; }
+            section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn { flex: 1 1 0; min-width: max-content; }
+            section.hero_area.style-one.home-hero-compact .hero-download-actions .hero-btn a { gap: 6px; min-height: 46px; padding: 12px 8px; text-transform: none; }
+        }
         @media (min-width: 992px) {
             .home-hero-compact > .container > .row { min-height: 0; }
             .home-hero-compact .hero-rating-box { display: none !important; }
@@ -402,11 +414,11 @@
                         <div class="hero-button d-flex flex-wrap" style="row-gap: 14px;">
                             <div class="hero-download-actions">
                             <div class="hero-btn">
-                                <a href="javascript:void(0);" onclick="openPlacementModal();">PLACEMENT REPORT<i
+                                <a href="javascript:void(0);" onclick="openPlacementModal();">Placement Report<i
                                         class="fa-solid fa-download"></i></a>
                             </div>
                             <div class="hero-btn">
-                                <a href="javascript:void(0);" onclick="openModal('Download Syllabus Home Page', 'Download Syllabus');">DOWNLOAD SYLLABUS<i
+                                <a href="javascript:void(0);" onclick="openModal('Download Syllabus Home Page', 'Download Syllabus');">Download Syllabus<i
                                         class="fa-solid fa-download"></i></a>
                             </div>
                             </div>
@@ -614,6 +626,13 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-12 order-4 testimonial-cta">
+                            <button type="button" class="testimonial-cta-btn"
+                                onclick="openModal('Home Page Testimonial Section', 'Talk to a Career Expert');">
+                                Talk to a Career Expert
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -631,6 +650,53 @@
             </div>
         </section>
         <style>
+            .custom-testimonial-section .testimonial-cta {
+                margin-top: 28px;
+                text-align: center;
+            }
+
+            .custom-testimonial-section .testimonial-cta-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                min-height: 50px;
+                padding: 13px 30px;
+                border: 0;
+                border-radius: 10px;
+                color: #1a1447;
+                background: #fff;
+                box-shadow: 0 10px 26px rgba(7, 8, 35, .28);
+                font-family: 'Inter', sans-serif;
+                font-size: 16px;
+                font-weight: 700;
+                line-height: 1.2;
+                cursor: pointer;
+                transition: background .2s ease, transform .2s ease;
+            }
+
+            .custom-testimonial-section .testimonial-cta-btn:hover,
+            .custom-testimonial-section .testimonial-cta-btn:focus-visible {
+                background: #ffc135;
+                transform: translateY(-2px);
+            }
+
+            .custom-testimonial-section .testimonial-cta-btn:focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: 3px;
+            }
+
+            @media (max-width: 575.98px) {
+                .custom-testimonial-section .testimonial-cta {
+                    margin-top: 20px;
+                }
+
+                .custom-testimonial-section .testimonial-cta-btn {
+                    width: 100%;
+                    font-size: 15px;
+                }
+            }
+
             .custom-testimonial-section .bg-image-section {
                 background:
                     linear-gradient(90deg, rgba(242, 159, 26, 0.85), rgba(26, 20, 71, 0.9)),
