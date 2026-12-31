@@ -228,10 +228,24 @@
     </script>
     <style>
         @media (max-width: 767.98px) {
-            /* Keep the minimized Tawk.to prompt and launcher compact on phones. */
-            #tawk-bubble-container {
-                transform: scale(.85) !important;
+            /* Shrink the Tawk.to suggestion prompt on phones. Tawk sets inline
+               !important styles on the iframe, so scale its wrapper instead. */
+            #message-preview {
+                position: fixed !important;
+                right: 7px !important;
+                bottom: 22px !important;
+                width: 0 !important;
+                height: 0 !important;
+                transform: scale(.65) !important;
                 transform-origin: bottom right !important;
+            }
+
+            /* Hide the prompt while a lead form is open so it can never block
+               Submit. The round chat button stays available. */
+            body:has(:is(#formModal, #placementformModal):is([style*="display: block"], [style*="display: flex"])) #message-preview,
+            body:has(#applyNowPopup.is-open) #message-preview,
+            body:has(.modal.show) #message-preview {
+                display: none !important;
             }
         }
 
